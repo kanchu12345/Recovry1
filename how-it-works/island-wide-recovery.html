@@ -134,39 +134,87 @@
         </div>
 
         <div>
-          <!-- 1 & 2) INTERACTIVE 9-PROVINCE SELECTOR -->
-          <h2 class="reveal" data-en="Select a province to view districts" data-si="දිස්ත්‍රික්ක බැලීමට පළාතක් තෝරන්න">Select a <span class="accent">province</span> to view districts</h2>
-          <p style="color:var(--muted); font-size:0.93rem; margin-top:8px;" data-en="Click any of the 9 provinces below to see its covered districts and book directly on WhatsApp." data-si="පහත පළාත් 9න් ඕනෑම එකක් තෝරා අදාළ දිස්ත්‍රික්ක සඳහා WhatsApp හරහා වෙන්කරවා ගන්න.">Click any of the 9 provinces below to see its covered districts and book directly on WhatsApp.</p>
+          <!-- 1) WHAT IS ISLAND-WIDE VEHICLE RECOVERY -->
+          <div class="info-grid" style="align-items:center; gap:32px;">
+            <div>
+              <h2 data-en="What is island-wide vehicle recovery?" data-si="දිවයින පුරා වාහන ප්‍රවාහනය යනු කුමක්ද?">What is island-wide vehicle recovery?</h2>
+              <p style="color:var(--muted); font-size:0.94rem; margin-top:10px;" data-en="Island-wide vehicle recovery moves your car, SUV, van, or hybrid safely between any two towns in Sri Lanka. Whether you need emergency breakdown recovery or a scheduled flatbed carrier from Colombo to Kandy, Galle, or Jaffna, Rescue 24 handles the trip 24/7." data-si="දිවයින පුරා වාහන ප්‍රවාහනය මගින් ශ්‍රී ලංකාවේ ඕනෑම නගර දෙකක් අතර ඔබේ වාහනය ආරක්ෂිතව ප්‍රවාහනය කෙරේ.">Island-wide vehicle recovery moves your car, SUV, van, or hybrid safely between any two towns in Sri Lanka. Whether you need emergency breakdown recovery or a scheduled flatbed carrier from Colombo to Kandy, Galle, or Jaffna, Rescue 24 handles the trip 24/7.</p>
+            </div>
+            <img src="../images/hero-srilanka.jpg" alt="Island-wide highway recovery in Sri Lanka" width="420" height="240" loading="lazy" style="width:100%; height:230px; object-fit:cover; border-radius:var(--radius); border:1px solid var(--border);" />
+          </div>
 
-          <div class="info-grid" style="margin-top:20px; align-items:start;">
-            <div class="chip-list" id="province-buttons" role="tablist" aria-label="Sri Lanka Provinces"></div>
-            <div class="step-card" id="province-panel" role="tabpanel" style="border-top:4px solid var(--green);">
-              <h3 id="prov-title">Western Province</h3>
-              <div class="chip-list" id="prov-districts" style="margin-top:12px;"></div>
+          <!-- 2) HOW MUCH DOES ISLAND-WIDE RECOVERY COST -->
+          <div class="info-grid" style="align-items:center; gap:32px; margin-top:48px;">
+            <img src="../images/hero-2-carrier.jpg" alt="Flatbed car carrier loading" width="420" height="240" loading="lazy" style="width:100%; height:230px; object-fit:cover; border-radius:var(--radius); border:1px solid var(--border);" />
+            <div>
+              <h2 data-en="How much does island-wide recovery cost?" data-si="දිවයින පුරා ප්‍රවාහනයට කොපමණ වැය වේද?">How much does island-wide recovery cost?</h2>
+              <!-- [CONFIRM] Owner to confirm exact per-km pricing tiers if numeric LKR rates should be shown -->
+              <p style="color:var(--muted); font-size:0.94rem; margin-top:10px;" data-en="Your cost depends on total distance (city, regional, or long-distance), vehicle size, and whether you choose wheel-lift or full flatbed transport. We always confirm your exact fixed price on WhatsApp before we move." data-si="දුර ප්‍රමාණය, වාහන ප්‍රමාණය සහ ප්‍රවාහන ක්‍රමය අනුව ගාස්තුව තීරණය වන අතර පිටත්වීමට පෙර WhatsApp හරහා ස්ථාවර මිල තහවුරු කෙරේ.">Your cost depends on total distance (city, regional, or long-distance), vehicle size, and whether you choose wheel-lift or full flatbed transport. We always confirm your exact fixed price on WhatsApp before we move.</p>
+              <a href="recovery-cost.html" class="btn-secondary" style="margin-top:14px;" data-en="View cost factors" data-si="ගාස්තු සාධක බලන්න">View cost factors</a>
             </div>
           </div>
 
-          <!-- 3) ALL 25 DISTRICTS GROUPED BY PROVINCE -->
-          <h2 class="reveal" style="margin-top:52px;" data-en="All 25 districts by province" data-si="පළාත් අනුව දිස්ත්‍රික්ක 25">All 25 <span class="accent">districts</span> by province</h2>
-          <div class="info-grid" style="margin-top:20px;" id="all-districts-grid"></div>
-
-          <!-- 4) POPULAR ROUTES -->
-          <h2 class="reveal" style="margin-top:52px;" data-en="Popular routes" data-si="ජනප්‍රිය මාර්ග">Popular <span class="accent">routes</span></h2>
-          <!-- [CONFIRM] Owner to confirm exact route notes if specific distances/times should be added later -->
-          <div class="info-grid" style="margin-top:20px;">
-            <div class="step-card reveal"><h3>Colombo &ndash; Kandy (A1 / E04)</h3><p style="color:var(--muted); font-size:0.9rem; margin-top:6px;" data-en="Flatbed &amp; breakdown coverage along the A1 highway and Central Expressway corridor." data-si="A1 සහ මධ්‍යම අධිවේගී මාර්ගය ඔස්සේ සේවාව.">Flatbed &amp; breakdown coverage along the A1 highway and Central Expressway corridor.</p></div>
-            <div class="step-card reveal"><h3>Colombo &ndash; Galle &ndash; Matara (E01)</h3><p style="color:var(--muted); font-size:0.9rem; margin-top:6px;" data-en="Southern Expressway inter-city car carrier and exit-coordinated recovery." data-si="දක්ෂිණ අධිවේගී මාර්ගය ඔස්සේ කාර් කැරියර් සේවාව.">Southern Expressway inter-city car carrier and exit-coordinated recovery.</p></div>
-            <div class="step-card reveal"><h3>Colombo &ndash; Negombo (E03)</h3><p style="color:var(--muted); font-size:0.9rem; margin-top:6px;" data-en="Airport highway and Negombo coastal corridor 24/7 dispatch." data-si="කටුනායක අධිවේගී මාර්ගය සහ මීගමුව ප්‍රදේශය.">Airport highway and Negombo coastal corridor 24/7 dispatch.</p></div>
-            <div class="step-card reveal"><h3>Colombo &ndash; Jaffna (A9)</h3><p style="color:var(--muted); font-size:0.9rem; margin-top:6px;" data-en="Scheduled long-distance flatbed carrier transport to Northern Sri Lanka." data-si="උතුරු පළාත දක්වා දිගු දුර ෆ්ලැට්බෙඩ් ප්‍රවාහනය.">Scheduled long-distance flatbed carrier transport to Northern Sri Lanka.</p></div>
-            <div class="step-card reveal"><h3>Colombo &ndash; Trincomalee</h3><p style="color:var(--muted); font-size:0.9rem; margin-top:6px;" data-en="Cross-island flatbed transport to Eastern Province destinations." data-si="නැගෙනහිර පළාත දක්වා ආරක්ෂිත වාහන ප්‍රවාහනය.">Cross-island flatbed transport to Eastern Province destinations.</p></div>
-            <div class="step-card reveal"><h3>Outer Circular (E02)</h3><p style="color:var(--muted); font-size:0.9rem; margin-top:6px;" data-en="Fast ring-road access connecting Kottawa, Kaduwela, and Kadawatha." data-si="කොට්ටාව, කඩුවෙල සහ කඩවත සම්බන්ධ කරන E02 මාර්ගය.">Fast ring-road access connecting Kottawa, Kaduwela, and Kadawatha.</p></div>
+          <!-- 3) BEST WAY TO MOVE A VEHICLE ISLAND-WIDE -->
+          <div class="info-grid" style="align-items:center; gap:32px; margin-top:48px;">
+            <div>
+              <h2 data-en="What is the best way to move a car island-wide?" data-si="දිවයින පුරා වාහනයක් ප්‍රවාහනය කිරීමට හොඳම ක්‍රමය">What is the best way to move a car island-wide?</h2>
+              <ol style="padding-left:20px; color:var(--muted); font-size:0.93rem; margin-top:10px; line-height:1.75;">
+                <li data-en="Decide your pickup and drop-off towns" data-si="වාහනය ගන්නා සහ බාරදෙන ස්ථාන තීරණය කරන්න">Decide your pickup and drop-off towns</li>
+                <li data-en="Pick immediate 24/7 dispatch or a scheduled date" data-si="ක්ෂණික හෝ කල්තියා වෙන්කරන දිනය තෝරන්න">Pick immediate 24/7 dispatch or a scheduled date</li>
+                <li data-en="Choose flatbed carrier or roadside assistance" data-si="ෆ්ලැට්බෙඩ් කැරියර් හෝ මාර්ගස්ථ සහාය තෝරන්න">Choose flatbed carrier or roadside assistance</li>
+                <li data-en="Get your fixed quote on WhatsApp" data-si="WhatsApp හරහා ස්ථාවර මිල ලබාගන්න">Get your fixed quote on WhatsApp</li>
+                <li data-en="Approve and share your live GPS pin" data-si="අනුමත කර GPS ස්ථානය එවන්න">Approve and share your live GPS pin</li>
+                <li data-en="Hand over your car with condition photos" data-si="ඡායාරූප සහිතව වාහනය භාරදෙන්න">Hand over your car with condition photos</li>
+              </ol>
+            </div>
+            <img src="../images/city-colombo.jpg" alt="Colombo to island-wide transport" width="420" height="240" loading="lazy" style="width:100%; height:230px; object-fit:cover; border-radius:var(--radius); border:1px solid var(--border);" />
           </div>
 
-          <!-- 5) LONG-DISTANCE RECOVERY -->
-          <h2 class="reveal" style="margin-top:52px;" data-en="Long-distance recovery: what to expect" data-si="දිගු දුර ප්‍රවාහනයේදී බලාපොරොත්තු විය හැකි දේ">Long-distance recovery: <span class="accent">what to expect</span></h2>
-          <p style="color:var(--muted); font-size:0.94rem; margin-top:10px;" data-en="For cross-province hauls, we plan the safest route in advance, schedule driver rest stops and handovers where needed, and share live WhatsApp updates. You can easily request pickup in one district and delivery straight to a home, showroom, or workshop in another." data-si="දිගු දුර ගමන් සඳහා ආරක්ෂිතම මාර්ගය කල්තියා සැලසුම් කර, රියදුරු විවේක සහ WhatsApp සජීවී තොරතුරු ලබාදෙයි. එක් දිස්ත්‍රික්කයකින් ගෙන වෙනත් දිස්ත්‍රික්කයකට බාරදීම පහසුවෙන් සිදුකළ හැක.">For cross-province hauls, we plan the safest route in advance, schedule driver rest stops and handovers where needed, and share live WhatsApp updates. You can easily request pickup in one district and delivery straight to a home, showroom, or workshop in another.</p>
+          <!-- 4) FACTORS TO CONSIDER -->
+          <h2 style="margin-top:56px;" data-en="Factors to consider for island-wide recovery" data-si="දිවයින පුරා ප්‍රවාහනයේදී සලකා බැලිය යුතු කරුණු">Factors to consider for island-wide recovery</h2>
 
-          <!-- 6) FAQ -->
+          <div class="info-grid" style="align-items:center; gap:32px; margin-top:24px;">
+            <div>
+              <h3 data-en="Date" data-si="දිනය සහ සැලසුම් කිරීම">Date</h3>
+              <p style="color:var(--muted); font-size:0.93rem; margin-top:8px;" data-en="For planned outstation moves, booking in advance helps lock in your preferred pickup window. If your schedule changes before dispatch, let our 24/7 team know on WhatsApp." data-si="කල්තියා සැලසුම් කරන ගමන් සඳහා පෙර වෙන්කරවා ගැනීම වඩාත් පහසු වේ.">For planned outstation moves, booking in advance helps lock in your preferred pickup window. If your schedule changes before dispatch, let our 24/7 team know on WhatsApp.</p>
+            </div>
+            <img src="../images/price-3-calc.jpg" alt="Schedule your pickup date" width="400" height="210" loading="lazy" style="width:100%; height:200px; object-fit:cover; border-radius:var(--radius); border:1px solid var(--border);" />
+          </div>
+
+          <div class="info-grid" style="align-items:center; gap:32px; margin-top:36px;">
+            <img src="../images/hero-2-carrier.jpg" alt="Flatbed transport type" width="400" height="210" loading="lazy" style="width:100%; height:200px; object-fit:cover; border-radius:var(--radius); border:1px solid var(--border);" />
+            <div>
+              <h3 data-en="Transport type" data-si="ප්‍රවාහන ක්‍රමය">Transport type</h3>
+              <p style="color:var(--muted); font-size:0.93rem; margin-top:8px;" data-en="Flatbed car carriers keep all four wheels off the road, making them the safest choice for long-distance hauls, hybrids, EVs, AWD SUVs, and luxury cars." data-si="රෝද 4ම පොළොවෙන් ඉහළින් තබන ෆ්ලැට්බෙඩ් රථ දිගු දුර සහ හයිබ්‍රිඩ් වාහන සඳහා ආරක්ෂිතම ක්‍රමයයි.">Flatbed car carriers keep all four wheels off the road, making them the safest choice for long-distance hauls, hybrids, EVs, AWD SUVs, and luxury cars.</p>
+              <a href="../index.html#quote-box" class="btn-primary" style="margin-top:12px;" data-en="Get my quote" data-si="මිල ගණන් ලබාගන්න">Get my quote</a>
+            </div>
+          </div>
+
+          <div class="info-grid" style="align-items:center; gap:32px; margin-top:36px;">
+            <div>
+              <h3 data-en="Timing" data-si="කාලය">Timing</h3>
+              <p style="color:var(--muted); font-size:0.93rem; margin-top:8px;" data-en="Travel time depends on expressway traffic, weather, and total distance. Our dispatcher shares live WhatsApp updates from pickup until delivery." data-si="මාර්ග තදබදය සහ දුර අනුව ගතවන කාලය වෙනස් වන අතර WhatsApp හරහා සජීවී තොරතුරු ලබාදේ.">Travel time depends on expressway traffic, weather, and total distance. Our dispatcher shares live WhatsApp updates from pickup until delivery.</p>
+            </div>
+            <img src="../images/hero-5-night.jpg" alt="24/7 dispatch timing" width="400" height="210" loading="lazy" style="width:100%; height:200px; object-fit:cover; border-radius:var(--radius); border:1px solid var(--border);" />
+          </div>
+
+          <div class="info-grid" style="align-items:center; gap:32px; margin-top:36px;">
+            <img src="../images/hero-4-hybrid.jpg" alt="Reliable vehicle handling" width="400" height="210" loading="lazy" style="width:100%; height:200px; object-fit:cover; border-radius:var(--radius); border:1px solid var(--border);" />
+            <div>
+              <h3 data-en="Reliability" data-si="විශ්වසනීයත්වය">Reliability</h3>
+              <p style="color:var(--muted); font-size:0.93rem; margin-top:8px;" data-en="Every Rescue 24 carrier uses 4-wheel belt straps, wheel chocks, and pickup/drop-off condition photos so your vehicle arrives in the exact condition it left." data-si="ආරක්ෂිත රෝද පටි සහ ඡායාරූප සාක්ෂි සහිතව ඔබේ වාහනය හානියකින් තොරව බාරදෙයි.">Every Rescue 24 carrier uses 4-wheel belt straps, wheel chocks, and pickup/drop-off condition photos so your vehicle arrives in the exact condition it left.</p>
+            </div>
+          </div>
+
+          <div class="info-grid" style="align-items:center; gap:32px; margin-top:36px;">
+            <div>
+              <h3 data-en="Experience" data-si="පළපුරුද්ද">Experience</h3>
+              <p style="color:var(--muted); font-size:0.93rem; margin-top:8px;" data-en="From Colombo city traffic to Kandy hills and the Southern Expressway, our trained operators handle sedans, SUVs, vans, hybrids, and low-clearance cars every day." data-si="කොළඹ රථවාහන තදබදයේ සිට මහනුවර කඳුකරය සහ දක්ෂිණ අධිවේගී මාර්ගය දක්වා පළපුරුදු කාර්මිකයින්ගේ සේවාව.">From Colombo city traffic to Kandy hills and the Southern Expressway, our trained operators handle sedans, SUVs, vans, hybrids, and low-clearance cars every day.</p>
+            </div>
+            <img src="../images/city-galle.jpg" alt="Sri Lanka expressway experience" width="400" height="210" loading="lazy" style="width:100%; height:200px; object-fit:cover; border-radius:var(--radius); border:1px solid var(--border);" />
+          </div>
+
+          <!-- 5) FAQ -->
           <h2 class="reveal" style="margin-top:52px; margin-bottom:18px;" data-en="Island-Wide FAQs" data-si="දිවයින පුරා සේවා ප්‍රශ්න">Island-Wide <span class="accent">FAQs</span></h2>
           <div class="faq-list" id="faq-list">
             <div class="faq-item"><button type="button" class="faq-btn" aria-expanded="false"><span data-en="Do you really cover all 25 districts in Sri Lanka?" data-si="දිස්ත්‍රික්ක 25ම ආවරණය කරනවාද?">Do you really cover all 25 districts in Sri Lanka?</span><span>+</span></button><div class="faq-panel"><div class="faq-panel-inner" data-en="Yes. From our Colombo base in Boralesgamuwa / Piliyandala, our flatbed carriers and recovery network serve all 25 districts island-wide." data-si="ඔව්, කොළඹ ප්‍රධාන මධ්‍යස්ථානයේ සිට දිස්ත්‍රික්ක 25 පුරාම සේවාව ලබාදේ.">Yes. From our Colombo base in Boralesgamuwa / Piliyandala, our flatbed carriers and recovery network serve all 25 districts island-wide.</div></div></div>
