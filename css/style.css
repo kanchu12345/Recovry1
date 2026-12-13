@@ -1273,14 +1273,13 @@ small, .text-sm { font-size: 0.85rem; }
   border-radius: 999px;
 }
 .sl-map-card {
-  background: var(--black);
-  border-radius: var(--radius);
-  padding: 24px;
-  border: 1px solid var(--border);
+  background: transparent;
+  padding: 0;
+  border: none;
   display: flex;
   justify-content: center;
   align-items: center;
-  box-shadow: var(--shadow);
+  box-shadow: none;
 }
 @media (max-width: 860px) {
   .cov-grid { grid-template-columns: 1fr; }
