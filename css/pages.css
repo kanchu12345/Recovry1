@@ -47,8 +47,8 @@
 /* Sub-page Layout with Sticky Side Nav */
 .subpage-layout {
   display: grid;
-  grid-template-columns: 260px 1fr;
-  gap: 40px;
+  grid-template-columns: 340px 1fr;
+  gap: 44px;
   align-items: start;
 }
 .side-nav {
