@@ -352,5 +352,21 @@
   </div>
 
   <script src="js/main.js"></script>
+  <!-- Firebase Analytics -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
+    const firebaseConfig = {
+      apiKey: "AIzaSyCEMYrngUv-XLzOW8If7GUEd6wzqCKj_60",
+      authDomain: "recovery-e7847.firebaseapp.com",
+      projectId: "recovery-e7847",
+      storageBucket: "recovery-e7847.firebasestorage.app",
+      messagingSenderId: "592067112302",
+      appId: "1:592067112302:web:c21e85170b436e24f3e57f",
+      measurementId: "G-QZ5E6TEZ0G"
+    };
+    const app = initializeApp(firebaseConfig);
+    getAnalytics(app);
+  </script>
 </body>
 </html>
