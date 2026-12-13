@@ -1,0 +1,202 @@
+/* Our Services Page Styles (Rescue 24 Design System) */
+.srv-hero {
+  position: relative;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  background-color: var(--black);
+  background-image: url('../images/hero-3-tyre.jpg');
+  background-size: cover;
+  background-position: center;
+  color: var(--white);
+  padding: 56px 0;
+  border-bottom: 4px dashed var(--green);
+}
+.srv-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(11, 11, 11, 0.88) 0%, rgba(11, 11, 11, 0.65) 60%, rgba(11, 11, 11, 0.45) 100%);
+  z-index: 0;
+}
+.srv-hero .container {
+  position: relative;
+  z-index: 1;
+}
+.srv-hero h1 {
+  color: var(--white);
+  margin-bottom: 12px;
+}
+.srv-hero p {
+  max-width: 640px;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 22px;
+}
+
+/* Full-width Service Rows */
+.srv-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.srv-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 24px;
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.srv-row:hover {
+  border-color: var(--green);
+  box-shadow: var(--shadow);
+}
+.srv-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--green-tint);
+  color: var(--green-dark);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.srv-row:hover .srv-icon {
+  background: var(--green);
+  color: var(--black);
+}
+.srv-info h3 {
+  margin-bottom: 6px;
+}
+.srv-info p {
+  color: var(--muted);
+  font-size: 0.94rem;
+  max-width: 72ch;
+  margin-bottom: 10px;
+}
+.srv-bullets {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 0.86rem;
+  color: var(--text);
+}
+.srv-bullets li::before {
+  content: "✓ ";
+  color: var(--green-dark);
+  font-weight: 800;
+}
+@media (max-width: 860px) {
+  .srv-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+}
+
+/* Vehicles & Roads Boxes */
+.srv-cover-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.srv-cover-box {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--green);
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.srv-cover-box h3 {
+  margin-bottom: 14px;
+}
+@media (max-width: 768px) {
+  .srv-cover-grid { grid-template-columns: 1fr; }
+}
+
+/* 4-Step Process */
+.srv-process {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+.srv-step {
+  background: var(--bg-gray);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+}
+.srv-step-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--black);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  font-size: 1.3rem;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+}
+@media (max-width: 900px) {
+  .srv-process { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .srv-process { grid-template-columns: 1fr; }
+}
+
+/* Your Vehicle In Safe Hands (3-column split) */
+.safe-split {
+  display: grid;
+  grid-template-columns: 1fr 0.9fr 1fr;
+  gap: 32px;
+  align-items: center;
+  margin-top: 28px;
+}
+.safe-col {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.safe-item-l {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  text-align: right;
+}
+.safe-item-r {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  text-align: left;
+}
+.safe-ico {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  background: var(--green-tint);
+  color: var(--green-dark);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.safe-center img {
+  width: 100%;
+  max-width: 300px;
+  height: 360px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin: 0 auto;
+  display: block;
+}
+@media (max-width: 900px) {
+  .safe-split { grid-template-columns: 1fr; gap: 28px; }
+  .safe-item-l { flex-direction: row-reverse; text-align: left; }
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rescue 24 | Admin Panel</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f2f9ef; color: #0f1711; padding: 32px 20px; margin: 0; }
+    .container { max-width: 780px; margin: 0 auto; }
+    .card { background: #fff; border: 1px solid #d4e2d4; border-radius: 16px; padding: 24px; margin-bottom: 20px; }
+    h1 { margin-bottom: 6px; }
+    label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; margin-top: 14px; }
+    input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cce0cc; border-radius: 10px; font-family: inherit; box-sizing: border-box; }
+    .btn { background: #4cd900; color: #061104; border: none; padding: 12px 22px; border-radius: 999px; font-weight: 800; cursor: pointer; font-size: 0.95rem; }
+    .back { display: inline-block; margin-bottom: 14px; color: #257a00; font-weight: 700; text-decoration: none; }
+    .msg { background: #0b0f0c; color: #4cd900; padding: 12px 16px; border-radius: 10px; font-weight: 700; margin-bottom: 16px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back">← Back to Home Page</a>
+    <h1>Rescue 24 — Simple Admin Panel</h1>
+    <p style="color:#526055; margin-bottom:20px;">Edit Home Page text and images directly in your browser (saved in localStorage).</p>
+
+    <div id="saved-msg" class="msg">Changes saved! Open index.html to see updates.</div>
+
+    <div class="card">
+      <label>Hotline Number</label>
+      <input id="hotline" value="0777 139 441" />
+
+      <label>Hero Live Badge</label>
+      <input id="heroBadge" value="Live 24/7 · Island-wide" />
+
+      <label>Hero Headline (H1)</label>
+      <input id="heroTitle" value="24/7 Vehicle Recovery & Breakdown Service in Sri Lanka" />
+
+      <label>Hero Summary</label>
+      <textarea id="heroSummary" rows="3">Best breakdown service in Sri Lanka. Vehicle transportation, car carrier, hybrid battery support, tyre service, and 24/7 emergency roadside assistance — any hour, anywhere.</textarea>
+
+      <label>Upload New Logo Image</label>
+      <input type="file" id="logoFile" accept="image/*" />
+
+      <label>Upload New Hero Image</label>
+      <input type="file" id="heroImgFile" accept="image/*" />
+
+      <div style="margin-top: 22px;">
+        <button class="btn" onclick="saveEdits()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let logoData = '';
+    let heroImgData = '';
+
+    const existing = localStorage.getItem('rescue24_edits');
+    if (existing) {
+      const d = JSON.parse(existing);
+      if (d.hotline) document.getElementById('hotline').value = d.hotline;
+      if (d.heroBadge) document.getElementById('heroBadge').value = d.heroBadge;
+      if (d.heroTitle) document.getElementById('heroTitle').value = d.heroTitle;
+      if (d.heroSummary) document.getElementById('heroSummary').value = d.heroSummary;
+      if (d.logoData) logoData = d.logoData;
+      if (d.heroImgData) heroImgData = d.heroImgData;
+    }
+
+    document.getElementById('logoFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { logoData = reader.result; };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('heroImgFile').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { heroImgData = reader.result; };
+      reader.readAsDataURL(file);
+    });
+
+    function saveEdits() {
+      const payload = {
+        hotline: document.getElementById('hotline').value,
+        heroBadge: document.getElementById('heroBadge').value,
+        heroTitle: document.getElementById('heroTitle').value,
+        heroSummary: document.getElementById('heroSummary').value,
+        logoData,
+        heroImgData
+      };
+      localStorage.setItem('rescue24_edits', JSON.stringify(payload));
+      const msg = document.getElementById('saved-msg');
+      msg.style.display = 'block';
+      setTimeout(() => { msg.style.display = 'none'; }, 3000);
+    }
+  </script>
+</body>
+</html>

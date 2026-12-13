@@ -1,0 +1,215 @@
+{
+  "brand": {
+    "name": "RESCUE 24",
+    "tagline": "VEHICLE RECOVERY & CARRIER SERVICE",
+    "subTagline": "We always near you",
+    "logoUrl": "/images/logo.jpg",
+    "hotline": "0777 139 441",
+    "hotlineRaw": "+94777139441",
+    "whatsapp": "94777139441",
+    "email": "info@breakdownservice.lk",
+    "address": "113 A, 007 Kynsey Rd, Colombo",
+    "hours": "24 hours a day, 7 days a week",
+    "copyright": "© 2026 Rescue 24 (Pvt) Ltd. All Rights Reserved."
+  },
+  "home": {
+    "hero": {
+      "badge": "Live 24/7 · Island-wide",
+      "h1": "24/7 Vehicle Recovery & Breakdown Service in Sri Lanka",
+      "rotatingPhrases": [
+        "Broken down?",
+        "Dead battery?",
+        "Engine trouble?",
+        "Flat tyre?"
+      ],
+      "leadAccent": "Rescue 24 is on the way.",
+      "summary": "Best breakdown service in Sri Lanka. Vehicle transportation, car carrier, hybrid battery support, tyre service, and 24/7 emergency roadside assistance — any hour, anywhere.",
+      "primaryCtaText": "Call 24/7 Hotline",
+      "secondaryCtaText": "WhatsApp Us",
+      "heroImageUrl": "",
+      "stats": [
+        { "value": "12+", "label": "Years Experience" },
+        { "value": "2,800+", "label": "Completed Projects" },
+        { "value": "3,700+", "label": "Happy Clients" },
+        { "value": "5.00 ★", "label": "Client Rating" }
+      ],
+      "marqueeItems": [
+        "VEHICLE TRANSPORTATION",
+        "CAR CARRIER",
+        "BREAKDOWN SERVICE",
+        "HYBRID BATTERIES",
+        "TYRE SERVICES",
+        "ENGINE REPAIRING",
+        "JUMP START",
+        "24/7 RECOVERY"
+      ]
+    },
+    "whyUs": {
+      "eyebrow": "01 · Why Rescue 24",
+      "heading": "Your roadside guardian in every situation.",
+      "subheading": "We are committed to providing fast, reliable, and friendly service for any vehicle breakdown on the road.",
+      "items": [
+        {
+          "title": "Experienced Employees",
+          "description": "135+ qualified technicians and recovery specialists with 12+ years of hands-on experience."
+        },
+        {
+          "title": "Secure and Safe",
+          "description": "Damage-free vehicle recovery and carrier transport to the repair shop of your choice."
+        },
+        {
+          "title": "Modern Technology",
+          "description": "Digital dispatch and modern diagnostic tools for fast, accurate roadside troubleshooting."
+        },
+        {
+          "title": "100% Guaranteed",
+          "description": "Quality work is our first priority — no waiting time, doorstep service, and 24/7 availability."
+        },
+        {
+          "title": "Island-wide Coverage",
+          "description": "Headquartered in Colombo 07 with rapid-response teams operating across Sri Lanka."
+        },
+        {
+          "title": "Loyalty Card & Discounts",
+          "description": "Get a Rescue 24 Loyalty Card for faster service and highest discount rates on oil, tires, and batteries."
+        }
+      ]
+    },
+    "services": {
+      "eyebrow": "02 · Our Services",
+      "heading": "Complete roadside & carrier solutions.",
+      "subheading": "Emergency service, doorstep service, and zero waiting time — 24/7 across Sri Lanka.",
+      "items": [
+        {
+          "num": "01",
+          "title": "Vehicle Transportation / Car Carrier",
+          "description": "24-hour safe vehicle carrier and towing service to transport your car to any garage or location.",
+          "ctaText": "Request a carrier",
+          "whatsappMsg": "Hi Rescue 24, I need a Vehicle Carrier / Towing service."
+        },
+        {
+          "num": "02",
+          "title": "Breakdown Services",
+          "description": "Around-the-clock on-the-spot emergency assistance for sudden mechanical or electrical breakdowns.",
+          "ctaText": "Get emergency help",
+          "whatsappMsg": "Hi Rescue 24, my vehicle broke down and I need emergency assistance."
+        },
+        {
+          "num": "03",
+          "title": "Tyre Services",
+          "description": "Fast flat tyre repair, spare wheel replacement, and tyre damage inspection wherever you are.",
+          "ctaText": "Fix my tyre",
+          "whatsappMsg": "Hi Rescue 24, I have a flat tyre and need roadside assistance."
+        },
+        {
+          "num": "04",
+          "title": "Engine Repairing",
+          "description": "Skilled mechanical diagnostics and minor on-site engine repairs to get you moving again.",
+          "ctaText": "Book engine check",
+          "whatsappMsg": "Hi Rescue 24, I need engine repair / diagnostic assistance."
+        },
+        {
+          "num": "05",
+          "title": "Hybrid Batteries",
+          "description": "Specialized hybrid battery testing, replacement, and jump-start support at discount rates.",
+          "ctaText": "Hybrid battery help",
+          "whatsappMsg": "Hi Rescue 24, I need Hybrid Battery service."
+        },
+        {
+          "num": "06",
+          "title": "Jump Start & Locksmith",
+          "description": "Instant battery jump-starts and damage-free vehicle unlocking when you are locked out.",
+          "ctaText": "Get help now",
+          "whatsappMsg": "Hi Rescue 24, I need a Jump Start / Locksmith service."
+        }
+      ]
+    },
+    "howItWorks": {
+      "eyebrow": "03 · How it works",
+      "heading": "Back on the road in three steps.",
+      "steps": [
+        {
+          "step": "1",
+          "title": "Call or WhatsApp",
+          "description": "Ring 0777 139 441 or message us on WhatsApp with your exact location."
+        },
+        {
+          "step": "2",
+          "title": "We Dispatch Immediately",
+          "description": "Our nearest Rescue 24 team heads straight to you — day or night, no waiting time."
+        },
+        {
+          "step": "3",
+          "title": "Back on Your Way",
+          "description": "Fixed on the spot, or carried safely to the garage of your choice."
+        }
+      ]
+    },
+    "callout": {
+      "left": "Prompt arrival · No waiting time",
+      "right": "Live 24/7 breakdown & carrier service"
+    },
+    "coverage": {
+      "eyebrow": "04 · Coverage",
+      "heading": "Island-wide, wherever you are.",
+      "description": "Headquartered at 113 A, 007 Kynsey Rd, Colombo, with rapid-response teams stationed across major Sri Lankan cities.",
+      "cities": [
+        "Colombo",
+        "Moratuwa",
+        "Malabe",
+        "Piliyandala",
+        "Negombo",
+        "Kandy",
+        "Galle",
+        "Kurunegala",
+        "& Island-wide"
+      ]
+    },
+    "reviews": {
+      "eyebrow": "05 · Reviews",
+      "heading": "Trusted by 3,700+ happy drivers.",
+      "items": [
+        {
+          "name": "Kasun Perera",
+          "role": "Colombo 07",
+          "rating": 5,
+          "text": "My car broke down near Kynsey Road at midnight. Rescue 24 arrived within 20 minutes and handled everything professionally."
+        },
+        {
+          "name": "Dilshan Silva",
+          "role": "Negombo",
+          "rating": 5,
+          "text": "Super fast car carrier service! They transported my hybrid safely to the workshop without a single scratch."
+        },
+        {
+          "name": "Nadeesha Fernando",
+          "role": "Kandy",
+          "rating": 5,
+          "text": "Got a flat tyre on a rainy evening. Their technician was polite, quick, and got me back on the road in no time."
+        }
+      ]
+    },
+    "faq": {
+      "eyebrow": "06 · FAQ",
+      "heading": "Questions, answered.",
+      "items": [
+        {
+          "q": "Do you provide 24/7 breakdown service in Sri Lanka?",
+          "a": "Yes! Rescue 24 operates 24 hours a day, 7 days a week, including nights, weekends, and public holidays."
+        },
+        {
+          "q": "Which areas do you cover?",
+          "a": "We are based in Colombo 07 and provide island-wide coverage across major cities and highways in Sri Lanka."
+        },
+        {
+          "q": "Do you offer hybrid battery and vehicle parts?",
+          "a": "Yes, we provide hybrid battery services as well as oil, tires, and batteries at the highest discount rates, plus Loyalty Card benefits."
+        },
+        {
+          "q": "How fast can you reach me?",
+          "a": "We dispatch the nearest available team immediately upon your call to 0777 139 441, minimizing waiting time."
+        }
+      ]
+    }
+  }
+}
