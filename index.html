@@ -31,7 +31,7 @@
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" /></noscript>
 
-  <link rel="preload" as="image" href="images/hero-srilanka.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="images/hero-srilanka.webp" type="image/webp" fetchpriority="high" />
   <link rel="stylesheet" href="css/style.css" />
 
   <!-- LocalBusiness JSON-LD -->
@@ -97,7 +97,10 @@
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="index.html" class="logo-link" aria-label="Rescue 24 Home">
-        <img src="images/logo.jpg" alt="R24 Rescue 24 Vehicle Recovery & Carrier Service" width="140" height="64" />
+        <picture>
+          <source srcset="images/logo.webp" type="image/webp" />
+          <img src="images/logo.jpg" alt="R24 Rescue 24 Vehicle Recovery & Carrier Service" width="84" height="84" />
+        </picture>
       </a>
 
       <nav class="nav-desktop" aria-label="Main navigation">
@@ -196,16 +199,19 @@
       <div class="hero-slides" id="hero-slides">
         <div class="hero-slide active">
           <picture>
+            <source srcset="images/hero-srilanka.webp" type="image/webp" />
             <img src="images/hero-srilanka.jpg" alt="Rescue 24 island-wide vehicle recovery in Sri Lanka" width="1280" height="720" loading="eager" fetchpriority="high" />
           </picture>
         </div>
         <div class="hero-slide">
           <picture>
+            <source srcset="images/hero-2-carrier.webp" type="image/webp" />
             <img src="images/hero-2-carrier.jpg" alt="Flatbed car carrier transport across Sri Lanka" width="1600" height="900" loading="lazy" />
           </picture>
         </div>
         <div class="hero-slide">
           <picture>
+            <source srcset="images/hero-3-tyre.webp" type="image/webp" />
             <img src="images/hero-3-tyre.jpg" alt="24/7 roadside tyre and breakdown assistance" width="1600" height="900" loading="lazy" />
           </picture>
         </div>
@@ -697,7 +703,10 @@
           </div>
         </div>
         <div class="sl-map-card">
-          <img src="images/sl-coverage-map.jpg" alt="Rescue 24 Sri Lanka Island-Wide Road Coverage Map" width="480" height="480" loading="lazy" style="width:100%; max-height:460px; object-fit:contain; mix-blend-mode:multiply; display:block;" />
+          <picture>
+            <source srcset="images/sl-coverage-map.webp" type="image/webp" />
+            <img src="images/sl-coverage-map.jpg" alt="Rescue 24 Sri Lanka Island-Wide Road Coverage Map" width="480" height="480" loading="lazy" style="width:100%; max-height:460px; object-fit:contain; mix-blend-mode:multiply; display:block;" />
+          </picture>
         </div>
       </div>
     </section>
@@ -798,7 +807,10 @@
   <footer class="footer-upper" id="contact">
     <div class="container footer-grid">
       <div>
-        <img src="images/logo.jpg" alt="Rescue 24" width="105" height="48" style="height:48px; width:auto; border-radius:6px; margin-bottom:12px;" />
+        <picture>
+          <source srcset="images/logo.webp" type="image/webp" />
+          <img src="images/logo.jpg" alt="Rescue 24" width="64" height="48" loading="lazy" style="height:48px; width:auto; border-radius:6px; margin-bottom:12px;" />
+        </picture>
         <p style="font-size:0.88rem; line-height:1.7;">
           <a href="https://maps.google.com/?q=6.833500,79.898639" target="_blank" rel="noopener noreferrer" style="color:var(--green); font-weight:700; text-decoration:underline;">Werahera, Boralesgamuwa / Piliyandala, Colombo</a><br />
           <a href="tel:+94773337916">+94 77 333 7916</a><br />
