@@ -409,15 +409,10 @@
           </div>
 
           <div class="video-box reveal">
-            <div class="video-frame">
-              <video id="how-video" data-src="1.mp4" muted playsinline preload="none"></video>
-            </div>
-            <div class="video-bar">
-              <div class="video-dots" id="video-dots">
-                <button type="button" class="v-dot active" data-v="0" aria-label="Chapter 1"></button>
-                <button type="button" class="v-dot" data-v="1" aria-label="Chapter 2"></button>
-                <button type="button" class="v-dot" data-v="2" aria-label="Chapter 3"></button>
-              </div>
+            <div class="video-frame" id="seamless-video-wrap">
+              <video class="seamless-clip active" data-src="1.mp4" muted playsinline preload="none" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:1; transition:opacity 0.25s ease;"></video>
+              <video class="seamless-clip" data-src="2.mp4" muted playsinline preload="none" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 0.25s ease;"></video>
+              <video class="seamless-clip" data-src="3.mp4" muted playsinline preload="none" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 0.25s ease;"></video>
             </div>
           </div>
         </div>

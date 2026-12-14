@@ -369,71 +369,59 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3) HOW IT WORKS VIDEO LOOP (1.mp4 -> 2.mp4 -> 3.mp4) + OFF-SCREEN PAUSE
-  const howVideo = document.getElementById('how-video');
-  const vDots = document.querySelectorAll('.v-dot');
-  const vToggle = document.getElementById('video-toggle-btn');
-  const watchFullBtn = document.getElementById('watch-full-btn');
-  const videoModal = document.getElementById('video-modal');
-  const videoModalClose = document.getElementById('video-modal-close');
-  const modalPlayer = document.getElementById('modal-video-player');
-  const videoSources = ['1.mp4', '2.mp4', '3.mp4'];
-  let vIdx = 0;
+  // 3) SEAMLESS CONTINUOUS VIDEO PLAYER (1.mp4 -> 2.mp4 -> 3.mp4 as one video, zero black flash)
+  const seamlessWrap = document.getElementById('seamless-video-wrap');
+  if (seamlessWrap) {
+    const clips = Array.from(seamlessWrap.querySelectorAll('.seamless-clip'));
+    let currentClip = 0;
+    let started = false;
 
-  function loadChapter(idx) {
-    if (!howVideo) return;
-    vIdx = (idx + videoSources.length) % videoSources.length;
-    howVideo.src = videoSources[vIdx];
-    howVideo.play().catch(() => {});
-    vDots.forEach((d, i) => d.classList.toggle('active', i === vIdx));
-  }
-
-  if (howVideo) {
-    howVideo.addEventListener('ended', () => loadChapter(vIdx + 1));
-    vDots.forEach((dot) => {
-      dot.addEventListener('click', () => loadChapter(Number(dot.getAttribute('data-v'))));
-    });
-    const startVideoOnce = () => {
-      if (!howVideo.getAttribute('src') && howVideo.dataset.src) {
-        howVideo.src = howVideo.dataset.src;
-        howVideo.play().catch(() => {});
+    function ensureLoaded(idx) {
+      const v = clips[idx];
+      if (v && !v.getAttribute('src') && v.dataset.src) {
+        v.src = v.dataset.src;
+        v.load();
       }
-    };
-    if ('IntersectionObserver' in window) {
-      const lazyVidObs = new IntersectionObserver((entries) => {
-        if (entries[0].isIntersecting) {
-          startVideoOnce();
-          lazyVidObs.disconnect();
-        }
-      }, { rootMargin: '250px' });
-      lazyVidObs.observe(howVideo);
-    } else {
-      startVideoOnce();
     }
-    if (vToggle) {
-      vToggle.addEventListener('click', () => {
-        if (howVideo.paused) {
-          howVideo.play().catch(() => {});
-          vToggle.textContent = 'Pause';
+
+    function playClip(idx) {
+      currentClip = idx % clips.length;
+      const nextIdx = (currentClip + 1) % clips.length;
+      ensureLoaded(currentClip);
+      ensureLoaded(nextIdx); // Pre-buffer next clip while current plays
+      clips.forEach((v, i) => {
+        if (i === currentClip) {
+          v.currentTime = 0;
+          v.style.opacity = '1';
+          v.play().catch(() => {});
         } else {
-          howVideo.pause();
-          vToggle.textContent = 'Play';
+          v.style.opacity = '0';
+          v.pause();
         }
       });
     }
-  }
-  if (watchFullBtn && videoModal && modalPlayer) {
-    watchFullBtn.addEventListener('click', () => {
-      modalPlayer.src = videoSources[vIdx];
-      videoModal.classList.add('open');
-      modalPlayer.play().catch(() => {});
+
+    clips.forEach((v, i) => {
+      v.addEventListener('ended', () => playClip(i + 1));
     });
-  }
-  if (videoModalClose && videoModal && modalPlayer) {
-    videoModalClose.addEventListener('click', () => {
-      modalPlayer.pause();
-      videoModal.classList.remove('open');
-    });
+
+    const startSeamless = () => {
+      if (started) return;
+      started = true;
+      playClip(0);
+    };
+
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          startSeamless();
+          obs.disconnect();
+        }
+      }, { rootMargin: '250px' });
+      obs.observe(seamlessWrap);
+    } else {
+      startSeamless();
+    }
   }
 
   // 4) STATS STRIP (Single editable JS array + count-up once when visible)
