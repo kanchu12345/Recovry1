@@ -60,6 +60,8 @@
   margin-top: 24px;
   mix-blend-mode: multiply;
   display: block;
+  -webkit-mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
 }
 .side-nav {
   position: sticky;
