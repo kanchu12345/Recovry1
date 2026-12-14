@@ -137,13 +137,52 @@ function initQuotationSystem() {
     }
   }
 
-  // Open Leaflet map modal (zero API keys)
-  function openMapModal(target) {
-    if (!mapModal || typeof L === 'undefined') return;
+  // Lazy-load Leaflet CSS & JS only on demand (or when quote section nears viewport)
+  let leafletLoadPromise = null;
+  function loadLeafletAssets() {
+    if (typeof window.L !== 'undefined') return Promise.resolve();
+    if (leafletLoadPromise) return leafletLoadPromise;
+    leafletLoadPromise = new Promise((resolve, reject) => {
+      if (!document.querySelector('link[data-leaflet-css]')) {
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+        link.setAttribute('data-leaflet-css', '1');
+        document.head.appendChild(link);
+      }
+      const script = document.createElement('script');
+      script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+      script.async = true;
+      script.onload = () => resolve();
+      script.onerror = () => reject(new Error('Failed to load Leaflet map library'));
+      document.head.appendChild(script);
+    });
+    return leafletLoadPromise;
+  }
+
+  const quoteBox = $('quote-box');
+  if (quoteBox && 'IntersectionObserver' in window) {
+    const mapPrefetchObs = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        loadLeafletAssets().catch(() => {});
+        mapPrefetchObs.disconnect();
+      }
+    }, { rootMargin: '200px' });
+    mapPrefetchObs.observe(quoteBox);
+  }
+
+  // Open Leaflet map modal (zero API keys, dynamically loaded)
+  async function openMapModal(target) {
+    if (!mapModal) return;
     activeMapTarget = target;
     mapModal.classList.add('open');
+    try {
+      await loadLeafletAssets();
+    } catch (_) {
+      return;
+    }
     setTimeout(() => {
-      if (!mapInstance) {
+      if (!mapInstance && typeof window.L !== 'undefined') {
         mapInstance = L.map('leaflet-map').setView([pickedCoords.lat, pickedCoords.lng], 12);
         L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
           attribution: '&copy; OpenStreetMap contributors'
@@ -158,7 +197,7 @@ function initQuotationSystem() {
           pickedCoords = { lat: pos.lat, lng: pos.lng };
         });
       }
-      mapInstance.invalidateSize();
+      if (mapInstance) mapInstance.invalidateSize();
       if (mapClose) mapClose.focus();
     }, 120);
   }

@@ -96,6 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function openDrawer() {
     if (!drawer || !backdrop || !hamburger) return;
     lastFocused = document.activeElement;
+    drawer.removeAttribute('inert');
     drawer.classList.add('open');
     backdrop.classList.add('open');
     document.body.classList.add('drawer-open');
@@ -112,6 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.remove('drawer-open');
     hamburger.setAttribute('aria-expanded', 'false');
     drawer.setAttribute('aria-hidden', 'true');
+    drawer.setAttribute('inert', '');
     if (lastFocused && typeof lastFocused.focus === 'function') lastFocused.focus();
   }
 

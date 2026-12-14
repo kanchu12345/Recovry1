@@ -25,15 +25,14 @@
   <meta name="twitter:description" content="24/7 island-wide vehicle recovery, flatbed car carrier transport, and roadside breakdown assistance across Sri Lanka." />
   <meta name="twitter:image" content="https://kanchu12345.github.io/Recovry1/images/hero-srilanka.jpg" />
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts (async non-render-blocking) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" /></noscript>
 
-  <link rel="preload" as="image" href="images/hero-srilanka.jpg" />
+  <link rel="preload" as="image" href="images/hero-srilanka.jpg" fetchpriority="high" />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 
   <!-- LocalBusiness JSON-LD -->
   <script type="application/ld+json">
@@ -158,7 +157,7 @@
 
   <!-- MOBILE SLIDE-IN DRAWER -->
   <div class="mobile-backdrop" id="mobile-backdrop"></div>
-  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Mobile navigation">
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" inert aria-label="Mobile navigation">
     <div class="drawer-head">
       <span class="font-heading" style="font-size:1.3rem; font-weight:800; color:#fff;">RESCUE <span class="accent">24</span></span>
       <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">
@@ -603,9 +602,9 @@
 
           <div class="video-box">
             <div class="video-frame" id="seamless-video-wrap">
-              <video class="seamless-clip active" data-src="1.mp4" muted playsinline preload="none" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:1; transition:opacity 0.25s ease;"></video>
-              <video class="seamless-clip" data-src="2.mp4" muted playsinline preload="none" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 0.25s ease;"></video>
-              <video class="seamless-clip" data-src="3.mp4" muted playsinline preload="none" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 0.25s ease;"></video>
+              <video class="seamless-clip active" data-src="1.mp4" muted playsinline preload="none" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:1; transition:opacity 0.25s ease;"><track kind="captions" srclang="en" label="No dialogue" src="captions-empty.vtt" default /></video>
+              <video class="seamless-clip" data-src="2.mp4" muted playsinline preload="none" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 0.25s ease;"><track kind="captions" srclang="en" label="No dialogue" src="captions-empty.vtt" default /></video>
+              <video class="seamless-clip" data-src="3.mp4" muted playsinline preload="none" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transition:opacity 0.25s ease;"><track kind="captions" srclang="en" label="No dialogue" src="captions-empty.vtt" default /></video>
             </div>
           </div>
         </div>
@@ -807,7 +806,7 @@
         </p>
       </div>
       <div>
-        <h4 data-en="Services" data-si="සේවාවන්">Services</h4>
+        <p class="footer-heading" data-en="Services" data-si="සේවාවන්">Services</p>
         <ul>
           <li><a href="services.html" data-en="Vehicle Transportation / Car Carrier" data-si="වාහන ප්‍රවාහනය / කාර් කැරියර්">Vehicle Transportation / Car Carrier</a></li>
           <li><a href="services.html" data-en="24/7 Breakdown Service" data-si="පැය 24 ආපදා සේවාව">24/7 Breakdown Service</a></li>
@@ -817,7 +816,7 @@
         </ul>
       </div>
       <div>
-        <h4 data-en="Quick Links" data-si="ඉක්මන් සබැඳි">Quick Links</h4>
+        <p class="footer-heading" data-en="Quick Links" data-si="ඉක්මන් සබැඳි">Quick Links</p>
         <ul>
           <li><a href="index.html" data-en="Home" data-si="මුල් පිටුව">Home</a></li>
           <li><a href="how-it-works.html" data-en="How It Works" data-si="ක්‍රියාත්මක වන ආකාරය">How It Works</a></li>
@@ -827,7 +826,7 @@
         </ul>
       </div>
       <div>
-        <h4 data-en="24/7 Hotline" data-si="පැය 24 දුරකථන අංකය">24/7 Hotline</h4>
+        <p class="footer-heading" data-en="24/7 Hotline" data-si="පැය 24 දුරකථන අංකය">24/7 Hotline</p>
         <ul>
           <li><a href="tel:+94773337916" style="color:var(--green); font-weight:800; font-size:1.05rem;">+94 77 333 7916</a></li>
           <li data-en="Open 24 Hours · Mon-Sun" data-si="පැය 24 පුරා විවෘතයි · සඳුදා-ඉරිදා">Open 24 Hours &middot; Mon-Sun</li>
