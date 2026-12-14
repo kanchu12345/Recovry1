@@ -30,8 +30,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet" />
 
+  <link rel="preload" as="image" href="images/hero-srilanka.jpg" />
   <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" media="print" onload="this.media='all'" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
 
   <!-- LocalBusiness JSON-LD -->
@@ -197,7 +198,7 @@
       <div class="hero-slides" id="hero-slides">
         <div class="hero-slide active">
           <picture>
-            <img src="images/hero-1.jpg" alt="Rescue 24 island-wide vehicle recovery in Sri Lanka" width="1600" height="900" loading="eager" />
+            <img src="images/hero-srilanka.jpg" alt="Rescue 24 island-wide vehicle recovery in Sri Lanka" width="1280" height="720" loading="eager" fetchpriority="high" />
           </picture>
         </div>
         <div class="hero-slide">
@@ -409,7 +410,7 @@
 
           <div class="video-box reveal">
             <div class="video-frame">
-              <video id="how-video" src="1.mp4" muted autoplay playsinline preload="auto"></video>
+              <video id="how-video" data-src="1.mp4" muted playsinline preload="none"></video>
             </div>
             <div class="video-bar">
               <div class="video-dots" id="video-dots">
@@ -906,7 +907,7 @@
         <strong data-en="Rescue 24 Recovery Process" data-si="Rescue 24 ක්‍රියාවලිය">Rescue 24 Recovery Process</strong>
         <button type="button" class="r24-modal-close" id="video-modal-close" aria-label="Close video">&times;</button>
       </div>
-      <video id="modal-video-player" src="1.mp4" controls playsinline style="width:100%; display:block; background:#000;"></video>
+      <video id="modal-video-player" controls playsinline preload="none" style="width:100%; display:block; background:#000;"></video>
     </div>
   </div>
 

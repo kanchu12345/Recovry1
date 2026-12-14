@@ -393,6 +393,23 @@ document.addEventListener('DOMContentLoaded', () => {
     vDots.forEach((dot) => {
       dot.addEventListener('click', () => loadChapter(Number(dot.getAttribute('data-v'))));
     });
+    const startVideoOnce = () => {
+      if (!howVideo.getAttribute('src') && howVideo.dataset.src) {
+        howVideo.src = howVideo.dataset.src;
+        howVideo.play().catch(() => {});
+      }
+    };
+    if ('IntersectionObserver' in window) {
+      const lazyVidObs = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          startVideoOnce();
+          lazyVidObs.disconnect();
+        }
+      }, { rootMargin: '250px' });
+      lazyVidObs.observe(howVideo);
+    } else {
+      startVideoOnce();
+    }
     if (vToggle) {
       vToggle.addEventListener('click', () => {
         if (howVideo.paused) {
