@@ -188,11 +188,10 @@
 }
 .safe-center img {
   width: 100%;
-  max-width: 460px;
+  max-width: 480px;
   height: auto;
   object-fit: contain;
   border: none;
-  mix-blend-mode: multiply;
   margin: 0 auto;
   display: block;
 }
