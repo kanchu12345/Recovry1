@@ -3,97 +3,460 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rescue 24 | Admin Panel</title>
+  <title>Rescue 24 | Firebase Live Visual Admin Panel</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #f2f9ef; color: #0f1711; padding: 32px 20px; margin: 0; }
-    .container { max-width: 780px; margin: 0 auto; }
-    .card { background: #fff; border: 1px solid #d4e2d4; border-radius: 16px; padding: 24px; margin-bottom: 20px; }
-    h1 { margin-bottom: 6px; }
-    label { display: block; font-weight: 700; font-size: 0.88rem; margin-bottom: 6px; margin-top: 14px; }
-    input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cce0cc; border-radius: 10px; font-family: inherit; box-sizing: border-box; }
-    .btn { background: #4cd900; color: #061104; border: none; padding: 12px 22px; border-radius: 999px; font-weight: 800; cursor: pointer; font-size: 0.95rem; }
-    .back { display: inline-block; margin-bottom: 14px; color: #257a00; font-weight: 700; text-decoration: none; }
-    .msg { background: #0b0f0c; color: #4cd900; padding: 12px 16px; border-radius: 10px; font-weight: 700; margin-bottom: 16px; display: none; }
+    :root {
+      --green: #39B90A;
+      --green-dark: #2C9208;
+      --black: #0B0B0B;
+      --panel: #141714;
+      --white: #FFFFFF;
+      --border: #262C26;
+      --muted: #9BA39B;
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--black); color: var(--white); height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .admin-top { height: 58px; background: var(--panel); border-bottom: 2px solid var(--green); display: flex; align-items: center; justify-content: space-between; padding: 0 18px; gap: 14px; flex-shrink: 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-family: 'Barlow Condensed', sans-serif; font-size: 1.35rem; font-weight: 800; letter-spacing: 0.03em; text-transform: uppercase; }
+    .brand img { height: 34px; border-radius: 4px; }
+    .brand span { color: var(--green); }
+    .top-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .select-page { background: #1e231e; color: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; font-size: 0.86rem; font-weight: 600; }
+    .btn { border: none; border-radius: 6px; padding: 8px 14px; font-size: 0.85rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: background 0.2s; }
+    .btn-green { background: var(--green); color: var(--black); }
+    .btn-green:hover { background: var(--green-dark); color: var(--white); }
+    .btn-dark { background: #222822; color: var(--white); border: 1px solid var(--border); text-decoration: none; }
+    .btn-dark:hover { border-color: var(--green); color: var(--green); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .status-pill { font-size: 0.78rem; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: #1e231e; color: var(--muted); border: 1px solid var(--border); }
+    .status-pill.ok { color: var(--green); border-color: var(--green); }
+    .status-pill.warn { color: #facc15; border-color: #facc15; }
+
+    .workspace { flex: 1; display: grid; grid-template-columns: 360px 1fr; overflow: hidden; }
+    .sidebar { background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; overflow-y: auto; padding: 16px; gap: 16px; }
+    .card { background: #1a1f1a; border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .card h3 { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.03em; color: var(--green); }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .field input, .field textarea { background: #0f120f; color: var(--white); border: 1px solid var(--border); border-radius: 6px; padding: 9px 10px; font-size: 0.88rem; width: 100%; }
+    .field input:focus, .field textarea:focus { outline: 2px solid var(--green); border-color: var(--green); }
+    .hint { font-size: 0.78rem; color: var(--muted); line-height: 1.5; }
+
+    .preview-pane { background: #1c1f1c; display: flex; flex-direction: column; overflow: hidden; }
+    .preview-bar { height: 40px; background: #101310; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 14px; font-size: 0.8rem; color: var(--muted); }
+    .viewport-btns { display: flex; gap: 6px; }
+    .vp-btn { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 3px 9px; border-radius: 4px; font-size: 0.75rem; cursor: pointer; }
+    .vp-btn.active { border-color: var(--green); color: var(--green); }
+    .iframe-wrap { flex: 1; display: flex; justify-content: center; overflow: auto; padding: 12px; }
+    #live-frame { width: 100%; height: 100%; border: 2px solid var(--border); border-radius: 8px; background: #fff; transition: width 0.25s ease; }
+
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.88); display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 20px; }
+    .modal-overlay.hidden { display: none; }
+    .modal-card { background: var(--panel); border: 2px solid var(--green); border-radius: 12px; max-width: 440px; width: 100%; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+    .toast { position: fixed; bottom: 20px; right: 20px; background: var(--green); color: var(--black); font-weight: 700; padding: 12px 18px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.4); display: none; z-index: 9999; font-size: 0.88rem; }
+    .toast.show { display: block; }
+    @media (max-width: 900px) {
+      .workspace { grid-template-columns: 1fr; grid-template-rows: 320px 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <a href="index.html" class="back">← Back to Home Page</a>
-    <h1>Rescue 24 — Simple Admin Panel</h1>
-    <p style="color:#526055; margin-bottom:20px;">Edit Home Page text and images directly in your browser (saved in localStorage).</p>
 
-    <div id="saved-msg" class="msg">Changes saved! Open index.html to see updates.</div>
-
-    <div class="card">
-      <label>Hotline Number</label>
-      <input id="hotline" value="0777 139 441" />
-
-      <label>Hero Live Badge</label>
-      <input id="heroBadge" value="Live 24/7 · Island-wide" />
-
-      <label>Hero Headline (H1)</label>
-      <input id="heroTitle" value="24/7 Vehicle Recovery & Breakdown Service in Sri Lanka" />
-
-      <label>Hero Summary</label>
-      <textarea id="heroSummary" rows="3">Best breakdown service in Sri Lanka. Vehicle transportation, car carrier, hybrid battery support, tyre service, and 24/7 emergency roadside assistance — any hour, anywhere.</textarea>
-
-      <label>Upload New Logo Image</label>
-      <input type="file" id="logoFile" accept="image/*" />
-
-      <label>Upload New Hero Image</label>
-      <input type="file" id="heroImgFile" accept="image/*" />
-
-      <div style="margin-top: 22px;">
-        <button class="btn" onclick="saveEdits()">Save Changes</button>
+  <!-- FIREBASE AUTH LOGIN MODAL -->
+  <div class="modal-overlay" id="auth-modal">
+    <form class="modal-card" id="login-form">
+      <div class="brand"><img src="images/logo.jpg" alt="Rescue 24" /> RESCUE <span>24</span> FIREBASE CMS</div>
+      <p class="hint">Sign in with your Firebase Admin account. All edits save directly to <strong>Cloud Firestore (recovery-e7847)</strong> and update your live website instantly.</p>
+      <div class="field">
+        <label for="admin-email">Admin Email</label>
+        <input type="email" id="admin-email" required placeholder="admin@breakdownservice.lk" />
       </div>
-    </div>
+      <div class="field">
+        <label for="admin-pass">Password</label>
+        <input type="password" id="admin-pass" required placeholder="••••••••" />
+      </div>
+      <button type="submit" class="btn btn-green" id="login-btn" style="width:100%; justify-content:center; padding:11px;">Sign In to Live Editor</button>
+      <p class="hint" id="auth-err" style="color:#f87171;"></p>
+    </form>
   </div>
 
-  <script>
-    let logoData = '';
-    let heroImgData = '';
+  <!-- TOP ADMIN BAR -->
+  <header class="admin-top">
+    <div class="brand">
+      <img src="images/logo.jpg" alt="Rescue 24" />
+      RESCUE <span>24</span> FIREBASE CMS
+    </div>
+    <div class="top-controls">
+      <select class="select-page" id="page-select" aria-label="Select page to edit">
+        <option value="index.html">Home (index.html)</option>
+        <option value="how-it-works.html">How It Works Hub</option>
+        <option value="how-it-works/how-recovery-works.html">How Recovery Works</option>
+        <option value="how-it-works/recovery-cost.html">Recovery Costs</option>
+        <option value="how-it-works/island-wide-recovery.html">Island-Wide Recovery</option>
+        <option value="how-it-works/fixed-price-guarantee.html">Fixed Price Guarantee</option>
+        <option value="services.html">Our Services</option>
+        <option value="about.html">About Us</option>
+        <option value="contact.html">Contact Us</option>
+      </select>
+      <span class="status-pill ok" id="change-status">Connected to Firebase</span>
+      <button type="button" class="btn btn-green" id="publish-btn" disabled>Publish Live Now</button>
+      <button type="button" class="btn btn-dark" id="reset-page-btn" title="Revert page to default HTML">Reset Page</button>
+      <a href="index.html" target="_blank" class="btn btn-dark">View Live Site</a>
+      <button type="button" class="btn btn-dark" id="logout-btn">Sign Out</button>
+    </div>
+  </header>
 
-    const existing = localStorage.getItem('rescue24_edits');
-    if (existing) {
-      const d = JSON.parse(existing);
-      if (d.hotline) document.getElementById('hotline').value = d.hotline;
-      if (d.heroBadge) document.getElementById('heroBadge').value = d.heroBadge;
-      if (d.heroTitle) document.getElementById('heroTitle').value = d.heroTitle;
-      if (d.heroSummary) document.getElementById('heroSummary').value = d.heroSummary;
-      if (d.logoData) logoData = d.logoData;
-      if (d.heroImgData) heroImgData = d.heroImgData;
+  <!-- MAIN WORKSPACE -->
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="card">
+        <h3>Click-to-Edit Inspector</h3>
+        <p class="hint" id="inspector-empty">Click ANY text, link, or image inside the live preview on the right to edit it.</p>
+
+        <!-- Text Editor -->
+        <div id="text-editor-box" style="display:none; flex-direction:column; gap:10px;">
+          <div class="field">
+            <label>Element</label>
+            <input type="text" id="el-tag" readonly style="opacity:0.7;" />
+          </div>
+          <div class="field">
+            <label for="el-text-en">English Text</label>
+            <textarea id="el-text-en" rows="4"></textarea>
+          </div>
+          <div class="field">
+            <label for="el-text-si">Sinhala Text (Optional)</label>
+            <textarea id="el-text-si" rows="3"></textarea>
+          </div>
+          <div class="field" id="href-field-wrap" style="display:none;">
+            <label for="el-href">Link URL (href)</label>
+            <input type="text" id="el-href" />
+          </div>
+          <button type="button" class="btn btn-green" id="apply-text-btn">Apply Change</button>
+        </div>
+
+        <!-- Image Editor -->
+        <div id="img-editor-box" style="display:none; flex-direction:column; gap:10px;">
+          <img id="el-img-preview" src="" alt="Preview" style="width:100%; height:150px; object-fit:contain; background:#0b0b0b; border-radius:6px; border:1px solid var(--border);" />
+          <div class="field">
+            <label for="el-img-alt">Alt Text (SEO)</label>
+            <input type="text" id="el-img-alt" />
+          </div>
+          <div class="field">
+            <label for="el-img-file">Upload New Image (Auto-Compressed)</label>
+            <input type="file" id="el-img-file" accept="image/*" />
+          </div>
+          <button type="button" class="btn btn-green" id="upload-replace-btn">Apply New Image</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Instant Firebase Sync</h3>
+        <p class="hint">1. Click any text or image on the right.<br/>2. Edit &amp; click Apply.<br/>3. Click <strong>Publish Live Now</strong>.<br/>4. Your live public website updates <strong>instantly (&lt; 1 sec)</strong> from Firebase Cloud Firestore!</p>
+      </div>
+    </aside>
+
+    <section class="preview-pane">
+      <div class="preview-bar">
+        <span id="preview-path">Editing: index.html</span>
+        <div class="viewport-btns">
+          <button type="button" class="vp-btn active" data-vp="100%">Desktop</button>
+          <button type="button" class="vp-btn" data-vp="768px">Tablet</button>
+          <button type="button" class="vp-btn" data-vp="390px">Mobile</button>
+        </div>
+      </div>
+      <div class="iframe-wrap">
+        <iframe id="live-frame" title="Live Visual Preview"></iframe>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCEMYrngUv-XLzOW8If7GUEd6wzqCKj_60",
+      authDomain: "recovery-e7847.firebaseapp.com",
+      projectId: "recovery-e7847",
+      storageBucket: "recovery-e7847.firebasestorage.app",
+      messagingSenderId: "592067112302",
+      appId: "1:592067112302:web:c21e85170b436e24f3e57f",
+      measurementId: "G-QZ5E6TEZ0G"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const $ = (id) => document.getElementById(id);
+    const STATE = {
+      currentPage: 'index.html',
+      edits: {},
+      pendingMedia: {},
+      selectedEl: null,
+      selectedSelector: '',
+      dirty: false
+    };
+
+    function pageToDocId(path) {
+      return path.replace(/\//g, '__');
     }
 
-    document.getElementById('logoFile').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => { logoData = reader.result; };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById('heroImgFile').addEventListener('change', (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => { heroImgData = reader.result; };
-      reader.readAsDataURL(file);
-    });
-
-    function saveEdits() {
-      const payload = {
-        hotline: document.getElementById('hotline').value,
-        heroBadge: document.getElementById('heroBadge').value,
-        heroTitle: document.getElementById('heroTitle').value,
-        heroSummary: document.getElementById('heroSummary').value,
-        logoData,
-        heroImgData
-      };
-      localStorage.setItem('rescue24_edits', JSON.stringify(payload));
-      const msg = document.getElementById('saved-msg');
-      msg.style.display = 'block';
-      setTimeout(() => { msg.style.display = 'none'; }, 3000);
+    function showToast(msg) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 3500);
     }
+
+    function setDirty(flag) {
+      STATE.dirty = flag;
+      const st = $('change-status');
+      const pub = $('publish-btn');
+      if (flag) {
+        st.textContent = 'Unsaved edits';
+        st.className = 'status-pill warn';
+        pub.disabled = false;
+      } else {
+        st.textContent = 'Live & Synced';
+        st.className = 'status-pill ok';
+        pub.disabled = true;
+      }
+    }
+
+    // Generate a unique, stable CSS selector for any clicked element
+    function getUniqueSelector(el) {
+      if (el.id) return `#${CSS.escape(el.id)}`;
+      const parts = [];
+      let curr = el;
+      while (curr && curr.nodeType === 1 && curr.tagName !== 'HTML') {
+        if (curr.id) {
+          parts.unshift(`#${CSS.escape(curr.id)}`);
+          break;
+        }
+        let nth = 1;
+        let sib = curr.previousElementSibling;
+        while (sib) {
+          if (sib.tagName === curr.tagName) nth++;
+          sib = sib.previousElementSibling;
+        }
+        parts.unshift(`${curr.tagName.toLowerCase()}:nth-of-type(${nth})`);
+        curr = curr.parentElement;
+      }
+      return parts.join(' > ');
+    }
+
+    function compressImageToDataUrl(file, maxW = 1000, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function loadPage(pagePath) {
+      STATE.currentPage = pagePath;
+      STATE.edits = {};
+      STATE.pendingMedia = {};
+      $('preview-path').textContent = `Editing: ${pagePath}`;
+      $('text-editor-box').style.display = 'none';
+      $('img-editor-box').style.display = 'none';
+      $('inspector-empty').style.display = 'block';
+
+      try {
+        const snap = await getDoc(doc(db, 'cms_pages', pageToDocId(pagePath)));
+        if (snap.exists() && snap.data().edits) {
+          STATE.edits = { ...snap.data().edits };
+        }
+      } catch (e) {
+        console.warn('Could not fetch existing overrides:', e.message);
+      }
+
+      const frame = $('live-frame');
+      frame.src = pagePath;
+      frame.onload = () => attachIframe(frame.contentDocument);
+      setDirty(false);
+    }
+
+    function attachIframe(docRef) {
+      if (!docRef) return;
+      const style = docRef.createElement('style');
+      style.textContent = '[data-cms-hover]{outline:2px dashed #39B90A !important; cursor:pointer !important;} [data-cms-selected]{outline:3px solid #39B90A !important; outline-offset:2px !important;}';
+      docRef.head.appendChild(style);
+
+      docRef.addEventListener('click', (e) => {
+        const target = e.target;
+        if (!target || target === docRef.body || target === docRef.documentElement) return;
+        e.preventDefault();
+        e.stopPropagation();
+        docRef.querySelectorAll('[data-cms-selected]').forEach((n) => n.removeAttribute('data-cms-selected'));
+        target.setAttribute('data-cms-selected', '1');
+        STATE.selectedEl = target;
+        STATE.selectedSelector = getUniqueSelector(target);
+        openInspector(target);
+      }, true);
+
+      docRef.addEventListener('mouseover', (e) => { if (e.target && e.target !== docRef.body) e.target.setAttribute('data-cms-hover', '1'); });
+      docRef.addEventListener('mouseout', (e) => { if (e.target) e.target.removeAttribute('data-cms-hover'); });
+    }
+
+    function openInspector(el) {
+      $('inspector-empty').style.display = 'none';
+      if (el.tagName === 'IMG') {
+        $('text-editor-box').style.display = 'none';
+        $('img-editor-box').style.display = 'flex';
+        $('el-img-preview').src = el.src;
+        $('el-img-alt').value = el.getAttribute('alt') || '';
+        $('el-img-file').value = '';
+      } else {
+        $('img-editor-box').style.display = 'none';
+        $('text-editor-box').style.display = 'flex';
+        $('el-tag').value = el.tagName;
+        $('el-text-en').value = el.getAttribute('data-en') || el.textContent.trim();
+        $('el-text-si').value = el.getAttribute('data-si') || '';
+        if (el.tagName === 'A') {
+          $('href-field-wrap').style.display = 'flex';
+          $('el-href').value = el.getAttribute('href') || '';
+        } else {
+          $('href-field-wrap').style.display = 'none';
+        }
+      }
+    }
+
+    $('apply-text-btn').addEventListener('click', () => {
+      const el = STATE.selectedEl;
+      if (!el) return;
+      const en = $('el-text-en').value;
+      const si = $('el-text-si').value;
+      const href = el.tagName === 'A' ? $('el-href').value.trim() : '';
+
+      el.textContent = en;
+      if (en) el.setAttribute('data-en', en);
+      if (si) el.setAttribute('data-si', si);
+      if (href) el.setAttribute('href', href);
+
+      STATE.edits[STATE.selectedSelector] = { type: 'text', en, si, ...(href ? { href } : {}) };
+      setDirty(true);
+      showToast('Updated in preview! Click "Publish Live Now" to save to Firebase.');
+    });
+
+    $('upload-replace-btn').addEventListener('click', async () => {
+      const el = STATE.selectedEl;
+      if (!el || el.tagName !== 'IMG') return;
+      const file = $('el-img-file').files[0];
+      const alt = $('el-img-alt').value.trim();
+      el.setAttribute('alt', alt);
+
+      if (file) {
+        try {
+          const dataUrl = await compressImageToDataUrl(file);
+          const mediaId = `img_${Date.now()}`;
+          STATE.pendingMedia[mediaId] = dataUrl;
+          el.src = dataUrl;
+          $('el-img-preview').src = dataUrl;
+          STATE.edits[STATE.selectedSelector] = { type: 'img', mediaId, alt };
+          setDirty(true);
+          showToast('Image ready! Click "Publish Live Now" to save to Firebase.');
+        } catch (err) {
+          showToast('Image compression failed: ' + err.message);
+        }
+      } else {
+        STATE.edits[STATE.selectedSelector] = { type: 'img', src: el.getAttribute('src'), alt };
+        setDirty(true);
+        showToast('Alt text updated! Click "Publish Live Now".');
+      }
+    });
+
+    $('publish-btn').addEventListener('click', async () => {
+      const btn = $('publish-btn');
+      btn.disabled = true;
+      btn.textContent = 'Saving to Firebase...';
+      try {
+        for (const [mediaId, dataUrl] of Object.entries(STATE.pendingMedia)) {
+          await setDoc(doc(db, 'cms_media', mediaId), { dataUrl, updatedAt: new Date().toISOString() });
+        }
+        STATE.pendingMedia = {};
+        await setDoc(doc(db, 'cms_pages', pageToDocId(STATE.currentPage)), {
+          page: STATE.currentPage,
+          edits: STATE.edits,
+          updatedAt: new Date().toISOString()
+        });
+        setDirty(false);
+        showToast('Published to Firebase! Live website is updated right now.');
+      } catch (err) {
+        showToast('Save failed: ' + err.message);
+        btn.disabled = false;
+      } finally {
+        btn.textContent = 'Publish Live Now';
+      }
+    });
+
+    $('reset-page-btn').addEventListener('click', async () => {
+      if (!confirm(`Reset all live edits on ${STATE.currentPage} back to original HTML?`)) return;
+      try {
+        await deleteDoc(doc(db, 'cms_pages', pageToDocId(STATE.currentPage)));
+        showToast('Page reset to default!');
+        loadPage(STATE.currentPage);
+      } catch (err) {
+        showToast('Reset failed: ' + err.message);
+      }
+    });
+
+    document.querySelectorAll('.vp-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.vp-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        $('live-frame').style.width = btn.getAttribute('data-vp');
+      });
+    });
+
+    $('page-select').addEventListener('change', (e) => loadPage(e.target.value));
+
+    $('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      $('auth-err').textContent = 'Signing in...';
+      try {
+        await signInWithEmailAndPassword(auth, $('admin-email').value.trim(), $('admin-pass').value);
+        $('auth-err').textContent = '';
+      } catch (err) {
+        $('auth-err').textContent = err.message;
+      }
+    });
+
+    $('logout-btn').addEventListener('click', () => signOut(auth));
+
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        $('auth-modal').classList.add('hidden');
+        loadPage(STATE.currentPage);
+      } else {
+        $('auth-modal').classList.remove('hidden');
+      }
+    });
   </script>
 </body>
 </html>
