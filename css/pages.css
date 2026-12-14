@@ -119,14 +119,15 @@
   position: relative;
 }
 .step-card {
-  background: var(--white);
-  border: 1px solid var(--border);
+  background: #d6f3c9;
+  border: 2px solid var(--green);
   border-radius: var(--radius);
   padding: 24px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 .step-card:hover {
   transform: translateY(-4px);
+  background: #c5ecba;
   box-shadow: var(--shadow);
 }
 .step-badge {
