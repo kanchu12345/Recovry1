@@ -3,17 +3,49 @@ document.addEventListener('DOMContentLoaded', () => {
   const header = document.getElementById('site-header');
   const backToTop = document.getElementById('back-to-top');
 
+  // 0. Inject Sticky Mobile Emergency CTA Bar (<= 768px)
+  if (!document.querySelector('.mobile-sticky-cta')) {
+    const bar = document.createElement('div');
+    bar.className = 'mobile-sticky-cta';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Emergency 24/7 contact');
+    bar.innerHTML = `
+      <a href="tel:+94773337916" class="mobile-sticky-btn mobile-sticky-call">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span data-en="Call 24/7" data-si="දැන්ම අමතන්න">Call 24/7</span>
+      </a>
+      <a href="https://wa.me/94773337916" target="_blank" rel="noopener noreferrer" class="mobile-sticky-btn mobile-sticky-wa">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span data-en="WhatsApp" data-si="WhatsApp">WhatsApp</span>
+      </a>
+    `;
+    document.body.appendChild(bar);
+  }
+
   // 1. Language Switcher (EN | සිංහල)
   const langButtons = document.querySelectorAll('[data-lang-btn]');
+  document.querySelectorAll('[data-en][data-si]').forEach((el) => {
+    if (el.querySelector('.accent')) {
+      el.dataset.origHtml = el.innerHTML;
+    }
+  });
+
   function applyLanguage(lang) {
     const safeLang = lang === 'si' ? 'si' : 'en';
     html.setAttribute('lang', safeLang);
     localStorage.setItem('r24_lang', safeLang);
 
     document.querySelectorAll('[data-en][data-si]').forEach((el) => {
+      if (el.id === 'hero-title') return;
+      if (safeLang === 'en' && el.dataset.origHtml) {
+        el.innerHTML = el.dataset.origHtml;
+        return;
+      }
       const text = el.getAttribute(`data-${safeLang}`);
       if (text !== null) el.textContent = text;
     });
+
+    if (typeof window.__r24SyncHero === 'function') window.__r24SyncHero();
 
     langButtons.forEach((btn) => {
       const isActive = btn.getAttribute('data-lang-btn') === safeLang;
@@ -21,8 +53,10 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.setAttribute('aria-pressed', String(isActive));
     });
   }
+  window.__r24ApplyLanguage = applyLanguage;
 
-  const savedLang = localStorage.getItem('r24_lang') || 'en';
+  const urlLang = new URLSearchParams(window.location.search).get('lang');
+  const savedLang = (urlLang === 'si' || urlLang === 'en') ? urlLang : (localStorage.getItem('r24_lang') || 'en');
   applyLanguage(savedLang);
 
   langButtons.forEach((btn) => {
@@ -198,6 +232,7 @@ document.addEventListener('DOMContentLoaded', () => {
       heroTitle.innerHTML = heroHeadlines[heroIdx][lang];
     }
   }
+  window.__r24SyncHero = () => setHeroSlide(heroIdx);
 
   function startHeroTimer() {
     stopHeroTimer();
@@ -296,14 +331,26 @@ document.addEventListener('DOMContentLoaded', () => {
   if (mapClose) mapClose.addEventListener('click', () => mapModal.classList.remove('open'));
   if (useMyLocBtn) {
     useMyLocBtn.addEventListener('click', () => {
-      if (!navigator.geolocation) return;
-      navigator.geolocation.getCurrentPosition((pos) => {
-        pickedCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-        if (mapInstance && mapMarker) {
-          mapInstance.setView([pickedCoords.lat, pickedCoords.lng], 15);
-          mapMarker.setLatLng([pickedCoords.lat, pickedCoords.lng]);
+      if (!navigator.geolocation) {
+        useMyLocBtn.textContent = 'GPS not supported';
+        return;
+      }
+      const origLabel = useMyLocBtn.textContent;
+      useMyLocBtn.textContent = 'Locating...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          pickedCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          if (mapInstance && mapMarker) {
+            mapInstance.setView([pickedCoords.lat, pickedCoords.lng], 15);
+            mapMarker.setLatLng([pickedCoords.lat, pickedCoords.lng]);
+          }
+          useMyLocBtn.textContent = origLabel;
+        },
+        () => {
+          useMyLocBtn.textContent = 'Permission denied — click map';
+          setTimeout(() => { useMyLocBtn.textContent = origLabel; }, 3000);
         }
-      });
+      );
     });
   }
   if (confirmMapBtn) {
@@ -336,12 +383,13 @@ document.addEventListener('DOMContentLoaded', () => {
       const pUrl = document.getElementById('q-pickup-url').value;
       const dUrl = document.getElementById('q-drop-url').value;
 
+      const isSi = document.documentElement.getAttribute('lang') === 'si';
       const phoneOk = /^(?:07\d{8}|\+947\d{8}|947\d{8})$/.test(phone.replace(/[\s-]/g, ''));
-      document.getElementById('err-pickup').textContent = pickup ? '' : 'Pickup location is required.';
-      document.getElementById('err-drop').textContent = drop ? '' : 'Drop-off location is required.';
-      document.getElementById('err-vmodel').textContent = vmodel ? '' : 'Vehicle model is required.';
-      document.getElementById('err-name').textContent = name ? '' : 'Your name is required.';
-      document.getElementById('err-phone').textContent = phoneOk ? '' : 'Enter a valid Sri Lankan number (e.g. 077 333 7916).';
+      document.getElementById('err-pickup').textContent = pickup ? '' : (isSi ? 'වාහනය ගන්නා ස්ථානය අවශ්‍යයි.' : 'Pickup location is required.');
+      document.getElementById('err-drop').textContent = drop ? '' : (isSi ? 'වාහනය බාරදෙන ස්ථානය අවශ්‍යයි.' : 'Drop-off location is required.');
+      document.getElementById('err-vmodel').textContent = vmodel ? '' : (isSi ? 'වාහන මාදිලිය අවශ්‍යයි.' : 'Vehicle model is required.');
+      document.getElementById('err-name').textContent = name ? '' : (isSi ? 'ඔබගේ නම අවශ්‍යයි.' : 'Your name is required.');
+      document.getElementById('err-phone').textContent = phoneOk ? '' : (isSi ? 'නිවැරදි ශ්‍රී ලංකා දුරකථන අංකයක් ඇතුළත් කරන්න.' : 'Enter a valid Sri Lankan number (e.g. 077 333 7916).');
 
       if (!pickup || !drop || !vmodel || !name || !phoneOk) return;
 
@@ -434,33 +482,46 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const statsGrid = document.getElementById('stats-grid');
   if (statsGrid) {
+    const isSiInit = document.documentElement.getAttribute('lang') === 'si';
     statsGrid.innerHTML = RESCUE_STATS.map((s, i) => `
       <div>
         <div class="stat-num" data-target="${s.value}" data-suffix="${s.suffix}" id="stat-num-${i}">0${s.suffix}</div>
-        <div class="stat-label" data-en="${s.en}" data-si="${s.si}">${s.en}</div>
+        <div class="stat-label" data-en="${s.en}" data-si="${s.si}">${isSiInit ? s.si : s.en}</div>
       </div>
     `).join('');
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let statsAnimated = false;
-    const statsObs = new IntersectionObserver((entries) => {
-      if (entries[0].isIntersecting && !statsAnimated) {
-        statsAnimated = true;
-        RESCUE_STATS.forEach((s, i) => {
-          const el = document.getElementById(`stat-num-${i}`);
-          const start = performance.now();
-          const duration = 1200;
-          function tick(now) {
-            const p = Math.min((now - start) / duration, 1);
-            const val = Math.floor(p * s.value);
-            if (el) el.textContent = val.toLocaleString() + s.suffix;
-            if (p < 1) requestAnimationFrame(tick);
-          }
-          requestAnimationFrame(tick);
-        });
-        statsObs.disconnect();
-      }
-    }, { threshold: 0.3 });
-    statsObs.observe(statsGrid);
+    const renderFinalStats = () => {
+      RESCUE_STATS.forEach((s, i) => {
+        const el = document.getElementById(`stat-num-${i}`);
+        if (el) el.textContent = s.value.toLocaleString() + s.suffix;
+      });
+    };
+
+    if (reducedMotion || !('IntersectionObserver' in window)) {
+      renderFinalStats();
+    } else {
+      const statsObs = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting && !statsAnimated) {
+          statsAnimated = true;
+          RESCUE_STATS.forEach((s, i) => {
+            const el = document.getElementById(`stat-num-${i}`);
+            const start = performance.now();
+            const duration = 1200;
+            function tick(now) {
+              const p = Math.min((now - start) / duration, 1);
+              const val = Math.floor(p * s.value);
+              if (el) el.textContent = val.toLocaleString() + s.suffix;
+              if (p < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+          });
+          statsObs.disconnect();
+        }
+      }, { threshold: 0.3 });
+      statsObs.observe(statsGrid);
+    }
   }
 });
 
@@ -526,26 +587,33 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 3) MODAL ESC & OVERLAY CLOSE (Map + Video)
+  // 3) MODAL ESC, OVERLAY CLOSE & FOCUS TRAP (Map)
   const mapModal = document.getElementById('map-modal');
-  const videoModal = document.getElementById('video-modal');
-  const modalPlayer = document.getElementById('modal-video-player');
 
   function closeAllModals() {
     if (mapModal) mapModal.classList.remove('open');
-    if (videoModal) {
-      videoModal.classList.remove('open');
-      if (modalPlayer) modalPlayer.pause();
-    }
   }
 
-  [mapModal, videoModal].forEach((m) => {
-    if (m) {
-      m.addEventListener('click', (e) => {
-        if (e.target === m) closeAllModals();
-      });
-    }
-  });
+  if (mapModal) {
+    mapModal.addEventListener('click', (e) => {
+      if (e.target === mapModal) closeAllModals();
+    });
+    mapModal.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        const focusables = Array.from(mapModal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    });
+  }
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeAllModals();

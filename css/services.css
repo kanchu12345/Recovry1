@@ -196,6 +196,34 @@
   display: block;
 }
 @media (max-width: 900px) {
-  .safe-split { grid-template-columns: 1fr; gap: 28px; }
+  .safe-split { grid-template-columns: 1fr; gap: 24px; }
   .safe-item-l { flex-direction: row-reverse; text-align: left; }
+}
+@media (max-width: 768px) {
+  .srv-hero {
+    min-height: auto;
+    padding: 40px 0;
+  }
+  .srv-hero .btn-primary,
+  .srv-hero .btn-outline-light {
+    width: 100%;
+  }
+  .srv-row {
+    padding: 18px 16px;
+  }
+  .srv-svg-art {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+  }
+  .srv-svg-art svg {
+    max-width: 100%;
+    height: auto;
+  }
+  .srv-cover-box {
+    padding: 18px 16px;
+  }
+  .srv-step {
+    padding: 18px 16px;
+  }
 }

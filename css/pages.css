@@ -47,10 +47,14 @@
 /* Sub-page Layout with Sticky Side Nav */
 .subpage-layout {
   display: grid;
-  grid-template-columns: 420px 1fr;
+  grid-template-columns: 380px 1fr;
   gap: 44px;
   align-items: start;
   max-width: 1320px;
+}
+.subpage-sidebar {
+  position: sticky;
+  top: 100px;
 }
 .sidebar-tech-img {
   width: 100%;
@@ -106,6 +110,8 @@
 }
 @media (max-width: 900px) {
   .subpage-layout { grid-template-columns: 1fr; gap: 24px; }
+  .subpage-sidebar { position: static !important; }
+  .sidebar-tech-img { display: none; }
   .side-nav { position: static; padding: 14px; }
   .side-nav-list { flex-direction: row; overflow-x: auto; padding-bottom: 4px; }
   .side-nav-link { white-space: nowrap; }
@@ -119,15 +125,14 @@
   position: relative;
 }
 .step-card {
-  background: #d6f3c9;
+  background: var(--green-card);
   border: 2px solid var(--green);
   border-radius: var(--radius);
   padding: 24px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  transition: box-shadow 0.22s ease, background 0.22s ease;
 }
 .step-card:hover {
-  transform: translateY(-4px);
-  background: #c5ecba;
+  background: var(--green-card-hover);
   box-shadow: var(--shadow);
 }
 .step-badge {
@@ -260,4 +265,52 @@
 .next-card:hover {
   border-color: var(--green);
   transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+  .page-hero {
+    min-height: auto;
+    padding: 40px 0;
+  }
+  .page-hero .btn-primary,
+  .page-hero .btn-outline-light {
+    width: 100%;
+  }
+  .side-nav-list {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .side-nav-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .timeline {
+    padding-left: 16px;
+    gap: 16px;
+  }
+  .step-card {
+    padding: 18px 16px;
+  }
+  .step-card input,
+  .step-card select {
+    font-size: 16px;
+    min-height: 46px;
+  }
+  .next-card {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 18px 16px;
+  }
+  .next-card .btn-primary {
+    width: 100%;
+  }
+  .compare-table {
+    min-width: 480px;
+  }
+  .compare-table th,
+  .compare-table td {
+    padding: 11px 12px;
+    font-size: 0.86rem;
+  }
 }

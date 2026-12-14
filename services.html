@@ -79,9 +79,12 @@
   <!-- TOP BAR -->
   <div class="top-bar">
     <div class="container top-bar-inner">
-      <div class="top-bar-left" data-en="Open 24 Hours · Mon-Sun" data-si="පැය 24 පුරා විවෘතයි · සඳුදා-ඉරිදා">Open 24 Hours &middot; Mon-Sun</div>
+      <div class="top-bar-left" data-en="Open 24 Hours · Mon-Sun (Including Public Holidays)" data-si="පැය 24 පුරා විවෘතයි · සඳුදා-ඉරිදා (නිවාඩු දින ඇතුළුව)">Open 24 Hours &middot; Mon-Sun (Including Public Holidays)</div>
       <div class="top-bar-right">
-        <a href="tel:+94773337916" class="top-phone">+94 77 333 7916</a>
+        <a href="tel:+94773337916" class="top-phone" aria-label="Call Rescue 24">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +94 77 333 7916
+        </a>
         <a href="https://wa.me/94773337916" target="_blank" rel="noopener noreferrer" class="top-link top-link-desktop">WhatsApp</a>
         <div class="lang-toggle" role="group" aria-label="Language switcher">
           <button type="button" class="lang-btn active" data-lang-btn="en" aria-pressed="true">EN</button>
@@ -98,17 +101,20 @@
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="index.html" class="logo-link" aria-label="Rescue 24 Home">
-        <img src="images/logo.jpg" alt="R24 Rescue 24 Vehicle Recovery & Carrier Service" />
+        <img src="images/logo.jpg" alt="R24 Rescue 24 Vehicle Recovery & Carrier Service" width="140" height="64" />
       </a>
       <nav class="nav-desktop" aria-label="Main navigation">
         <ul class="nav-list">
           <li class="nav-item"><a href="index.html" class="nav-link" data-en="HOME" data-si="මුල් පිටුව">HOME</a></li>
           <li class="nav-item">
-            <a href="how-it-works.html" class="nav-link" data-en="HOW IT WORKS" data-si="ක්‍රියාත්මක වන ආකාරය">HOW IT WORKS</a>
+            <a href="how-it-works.html" class="nav-link">
+              <span data-en="HOW IT WORKS" data-si="ක්‍රියාත්මක වන ආකාරය">HOW IT WORKS</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
             <div class="dropdown-menu">
               <a href="how-it-works/how-recovery-works.html" class="dropdown-item"><span class="dropdown-title" data-en="How recovery works" data-si="සේවාව ක්‍රියාත්මක වන ආකාරය">How recovery works</span><span class="dropdown-sub" data-en="3-step breakdown guide" data-si="පියවර 3 මාර්ගෝපදේශය">3-step breakdown guide</span></a>
               <a href="how-it-works/recovery-cost.html" class="dropdown-item"><span class="dropdown-title" data-en="Recovery costs" data-si="ගාස්තු විස්තර">Recovery costs</span><span class="dropdown-sub" data-en="Rates &amp; cost factors" data-si="ගාස්තු සහ සාධක">Rates &amp; cost factors</span></a>
-              <a href="how-it-works/island-wide-recovery.html" class="dropdown-item"><span class="dropdown-title" data-en="Island-wide recovery" data-si="දිවයින පුරා සේවාව">Island-wide recovery</span><span class="dropdown-sub" data-en="All 25 districts in Sri Lanka" data-si="දිස්ත්‍රික්ක 25 පුරාම">All 25 districts in Sri Lanka</span></a>
+              <a href="how-it-works/island-wide-recovery.html" class="dropdown-item"><span class="dropdown-title" data-en="Island-wide recovery" data-si="දිවයින පුරා සේවාව">Island-wide recovery</span><span class="dropdown-sub" data-en="Coverage across Sri Lanka" data-si="ශ්‍රී ලංකාව පුරා ආවරණය">Coverage across Sri Lanka</span></a>
               <a href="how-it-works/fixed-price-guarantee.html" class="dropdown-item"><span class="dropdown-title" data-en="Fixed Price Guarantee" data-si="ස්ථාවර මිල සහතිකය">Fixed Price Guarantee</span><span class="dropdown-sub" data-en="No hidden fees" data-si="සැඟවුණු ගාස්තු නොමැත">No hidden fees</span></a>
             </div>
           </li>
@@ -118,14 +124,50 @@
         </ul>
       </nav>
       <div class="header-actions">
-        <a href="tel:+94773337916" class="btn-primary btn-pulse" data-en="EMERGENCY CALL" data-si="හදිසි ඇමතුම">EMERGENCY CALL</a>
-        <a href="index.html#quote-box" class="btn-secondary" data-en="Get an instant quote" data-si="ක්ෂණික මිල ගණන්">Get an instant quote</a>
+        <a href="tel:+94773337916" class="btn-primary btn-pulse">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          <span data-en="EMERGENCY CALL" data-si="හදිසි ඇමතුම">EMERGENCY CALL</span>
+        </a>
+        <a href="index.html#quote-box" class="btn-secondary" data-en="Get my quote" data-si="මිල ගණන් ලබාගන්න">Get my quote</a>
       </div>
       <button type="button" class="hamburger-btn" id="hamburger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
     </div>
   </header>
+
+  <!-- MOBILE SLIDE-IN DRAWER -->
+  <div class="mobile-backdrop" id="mobile-backdrop"></div>
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Mobile navigation">
+    <div class="drawer-head">
+      <span class="font-heading" style="font-size:1.3rem; font-weight:800; color:#fff;">RESCUE <span class="accent">24</span></span>
+      <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <ul class="drawer-nav">
+      <li><a href="index.html" class="drawer-link" data-en="HOME" data-si="මුල් පිටුව">HOME</a></li>
+      <li>
+        <button type="button" class="drawer-link" id="drawer-how-btn" aria-expanded="false" aria-controls="drawer-how-panel">
+          <span data-en="HOW IT WORKS" data-si="ක්‍රියාත්මක වන ආකාරය">HOW IT WORKS</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="drawer-accordion-panel" id="drawer-how-panel">
+          <a href="how-it-works/how-recovery-works.html" class="drawer-sublink" data-en="How recovery works" data-si="සේවාව ක්‍රියාත්මක වන ආකාරය">How recovery works</a>
+          <a href="how-it-works/recovery-cost.html" class="drawer-sublink" data-en="Recovery costs" data-si="ගාස්තු විස්තර">Recovery costs</a>
+          <a href="how-it-works/island-wide-recovery.html" class="drawer-sublink" data-en="Island-wide recovery" data-si="දිවයින පුරා සේවාව">Island-wide recovery</a>
+          <a href="how-it-works/fixed-price-guarantee.html" class="drawer-sublink" data-en="Fixed Price Guarantee" data-si="ස්ථාවර මිල සහතිකය">Fixed Price Guarantee</a>
+        </div>
+      </li>
+      <li><a href="services.html" class="drawer-link" data-en="OUR SERVICES" data-si="අපගේ සේවාවන්">OUR SERVICES</a></li>
+      <li><a href="about.html" class="drawer-link" data-en="ABOUT US" data-si="අප ගැන">ABOUT US</a></li>
+      <li><a href="contact.html" class="drawer-link" data-en="CONTACT US" data-si="අමතන්න">CONTACT US</a></li>
+    </ul>
+    <div class="drawer-footer">
+      <a href="tel:+94773337916" class="btn-primary" style="width:100%;" data-en="Call +94 77 333 7916" data-si="අමතන්න +94 77 333 7916">Call +94 77 333 7916</a>
+      <a href="https://wa.me/94773337916" target="_blank" rel="noopener noreferrer" class="btn-outline-light" style="width:100%;" data-en="WhatsApp Us 24/7" data-si="WhatsApp පණිවිඩයක්">WhatsApp Us 24/7</a>
+    </div>
+  </aside>
 
   <main id="main-content">
     <!-- 1) HERO -->
@@ -476,7 +518,7 @@
           <div class="faq-item"><button type="button" class="faq-btn" aria-expanded="false"><span data-en="What should I tell you when calling?" data-si="ඇමතීමේදී ලබාදිය යුතු විස්තර මොනවාද?">What should I tell you when calling?</span><span>+</span></button><div class="faq-panel"><div class="faq-panel-inner" data-en="Share your live GPS pin, vehicle make and model, the breakdown issue, and your drop-off destination." data-si="GPS ස්ථානය, වාහන මාදිලිය, දෝෂය සහ ගමනාන්තය ලබාදෙන්න.">Share your live GPS pin, vehicle make and model, the breakdown issue, and your drop-off destination.</div></div></div>
           <div class="faq-item"><button type="button" class="faq-btn" aria-expanded="false"><span data-en="Do you handle expressway breakdowns?" data-si="අධිවේගී මාර්ග ආපදා සඳහා සහාය වෙනවාද?">Do you handle expressway breakdowns?</span><span>+</span></button><div class="faq-panel"><div class="faq-panel-inner" data-en="Yes, we cover E01 Southern, E02 Outer Circular, E03 Colombo-Katunayake, E04 Central, and A1 Colombo-Kandy routes." data-si="ඔව්, E01, E02, E03, E04 සහ A1 මාර්ග ආවරණය කෙරේ.">Yes, we cover E01 Southern, E02 Outer Circular, E03 Colombo-Katunayake, E04 Central, and A1 Colombo-Kandy routes.</div></div></div>
           <!-- [CONFIRM] Owner to confirm accepted payment methods -->
-          <div class="faq-item"><button type="button" class="faq-btn" aria-expanded="false"><span data-en="What payment methods do you accept?" data-si="ගෙවීම් කළ හැකි ක්‍රම මොනවාද?">What payment methods do you accept?</span><span>+</span></button><div class="faq-panel"><div class="faq-panel-inner" data-en="We accept cash, bank transfer, and card payments upon completion." data-si="මුදල්, බැංකු හුවමාරු සහ කාඩ්පත් මගින් ගෙවීම් කළ හැක.">We accept cash, bank transfer, and card payments upon completion.</div></div></div>
+          <div class="faq-item"><button type="button" class="faq-btn" aria-expanded="false"><span data-en="What payment methods do you accept?" data-si="ගෙවීම් කළ හැකි ක්‍රම මොනවාද?">What payment methods do you accept?</span><span>+</span></button><div class="faq-panel"><div class="faq-panel-inner" data-en="Please confirm your preferred payment method (such as cash or bank transfer) with our dispatcher on WhatsApp when booking." data-si="වෙන්කරවා ගැනීමේදී ඔබට පහසු ගෙවීම් ක්‍රමය WhatsApp හරහා අපගේ මෙහෙයුම් කණ්ඩායම සමඟ තහවුරු කරගන්න.">Please confirm your preferred payment method (such as cash or bank transfer) with our dispatcher on WhatsApp when booking.</div></div></div>
         </div>
       </div>
     </section>
@@ -504,9 +546,9 @@
           <a href="mailto:rescue24lk@gmail.com">rescue24lk@gmail.com</a>
         </p>
       </div>
-      <div><h4>Services</h4><ul><li><a href="services.html">Vehicle transportation</a></li><li><a href="services.html">24/7 breakdown service</a></li><li><a href="services.html">Tyre services</a></li><li><a href="services.html">Hybrid batteries</a></li></ul></div>
-      <div><h4>Quick Links</h4><ul><li><a href="index.html">Home</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="services.html">Our services</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Contact us</a></li></ul></div>
-      <div><h4>24/7 Hotline</h4><ul><li><a href="tel:+94773337916" style="color:var(--green); font-weight:800;">+94 77 333 7916</a></li><li>Open 24 Hours &middot; Mon-Sun</li></ul></div>
+      <div><h4 data-en="Services" data-si="සේවාවන්">Services</h4><ul><li><a href="services.html" data-en="Vehicle transportation" data-si="වාහන ප්‍රවාහනය">Vehicle transportation</a></li><li><a href="services.html" data-en="24/7 breakdown service" data-si="පැය 24 ආපදා සේවාව">24/7 breakdown service</a></li><li><a href="services.html" data-en="Tyre services" data-si="ටයර් සේවාවන්">Tyre services</a></li><li><a href="services.html" data-en="Hybrid batteries" data-si="හයිබ්‍රිඩ් බැටරි">Hybrid batteries</a></li></ul></div>
+      <div><h4 data-en="Quick Links" data-si="ඉක්මන් සබැඳි">Quick Links</h4><ul><li><a href="index.html" data-en="Home" data-si="මුල් පිටුව">Home</a></li><li><a href="how-it-works.html" data-en="How it works" data-si="ක්‍රියාත්මක වන ආකාරය">How it works</a></li><li><a href="services.html" data-en="Our services" data-si="අපගේ සේවාවන්">Our services</a></li><li><a href="about.html" data-en="About us" data-si="අප ගැන">About us</a></li><li><a href="contact.html" data-en="Contact us" data-si="අමතන්න">Contact us</a></li></ul></div>
+      <div><h4 data-en="24/7 Hotline" data-si="පැය 24 දුරකථන අංකය">24/7 Hotline</h4><ul><li><a href="tel:+94773337916" style="color:var(--green); font-weight:800;">+94 77 333 7916</a></li><li data-en="Open 24 Hours · Mon-Sun" data-si="පැය 24 පුරා විවෘතයි · සඳුදා-ඉරිදා">Open 24 Hours &middot; Mon-Sun</li></ul></div>
     </div>
   </footer>
   <div class="footer-lower">
@@ -532,21 +574,5 @@
 
   <script src="js/main.js"></script>
   <script type="module" src="js/firebase-cms.js"></script>
-  <!-- Firebase Analytics -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
-    const firebaseConfig = {
-      apiKey: "AIzaSyCEMYrngUv-XLzOW8If7GUEd6wzqCKj_60",
-      authDomain: "recovery-e7847.firebaseapp.com",
-      projectId: "recovery-e7847",
-      storageBucket: "recovery-e7847.firebasestorage.app",
-      messagingSenderId: "592067112302",
-      appId: "1:592067112302:web:c21e85170b436e24f3e57f",
-      measurementId: "G-QZ5E6TEZ0G"
-    };
-    const app = initializeApp(firebaseConfig);
-    getAnalytics(app);
-  </script>
 </body>
 </html>

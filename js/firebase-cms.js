@@ -1,5 +1,6 @@
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-analytics.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCEMYrngUv-XLzOW8If7GUEd6wzqCKj_60",
@@ -12,6 +13,7 @@ const firebaseConfig = {
 };
 
 const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+try { getAnalytics(app); } catch (_) { /* Analytics unavailable in local file:// or blocked context */ }
 const db = getFirestore(app);
 
 function getPageId() {
