@@ -154,8 +154,8 @@
 /* Your Vehicle In Safe Hands (3-column split) */
 .safe-split {
   display: grid;
-  grid-template-columns: 1fr 0.9fr 1fr;
-  gap: 32px;
+  grid-template-columns: 0.9fr 1.25fr 0.9fr;
+  gap: 28px;
   align-items: center;
   margin-top: 28px;
 }
@@ -188,11 +188,11 @@
 }
 .safe-center img {
   width: 100%;
-  max-width: 300px;
-  height: 360px;
-  object-fit: cover;
-  border-radius: var(--radius);
-  border: 1px solid var(--border);
+  max-width: 460px;
+  height: auto;
+  object-fit: contain;
+  border: none;
+  mix-blend-mode: multiply;
   margin: 0 auto;
   display: block;
 }
