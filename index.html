@@ -292,80 +292,102 @@
           <form id="quote-form" novalidate>
             <div class="quote-grid">
               <div class="q-group">
+                <label for="q-name" data-en="Customer name *" data-si="පාරිභෝගික නම *">Customer name *</label>
+                <input type="text" id="q-name" class="q-input" required autocomplete="name" placeholder="e.g. Kasun Perera" />
+                <span class="q-error" id="err-name" aria-live="polite"></span>
+              </div>
+
+              <div class="q-group">
+                <label for="q-phone" data-en="Contact number *" data-si="දුරකථන අංකය *">Contact number *</label>
+                <input type="tel" id="q-phone" class="q-input" required autocomplete="tel" placeholder="07X XXX XXXX or +947XXXXXXXX" />
+                <span class="q-error" id="err-phone" aria-live="polite"></span>
+              </div>
+
+              <div class="q-group">
                 <div class="q-label-row">
                   <label for="q-pickup" data-en="Pickup location *" data-si="වාහනය ගන්නා ස්ථානය *">Pickup location *</label>
-                  <button type="button" class="map-pick-btn" data-map-target="pickup" data-en="Pick on map" data-si="සිතියමෙන් තෝරන්න">Pick on map</button>
+                  <div style="display:flex; gap:6px;">
+                    <button type="button" class="map-pick-btn" id="q-gps-btn" data-en="Use GPS" data-si="GPS ගන්න">Use GPS</button>
+                    <button type="button" class="map-pick-btn" data-map-target="pickup" data-en="Pick on map" data-si="සිතියමෙන්">Pick on map</button>
+                  </div>
                 </div>
                 <input type="text" id="q-pickup" class="q-input" required placeholder="e.g. Boralesgamuwa / Colombo 07" />
                 <input type="hidden" id="q-pickup-lat" />
                 <input type="hidden" id="q-pickup-lng" />
                 <input type="hidden" id="q-pickup-url" />
-                <span class="q-error" id="err-pickup"></span>
+                <span class="q-error" id="err-pickup" aria-live="polite"></span>
               </div>
 
               <div class="q-group">
                 <div class="q-label-row">
                   <label for="q-drop" data-en="Drop-off location *" data-si="වාහනය බාරදෙන ස්ථානය *">Drop-off location *</label>
-                  <button type="button" class="map-pick-btn" data-map-target="drop" data-en="Pick on map" data-si="සිතියමෙන් තෝරන්න">Pick on map</button>
+                  <button type="button" class="map-pick-btn" data-map-target="drop" data-en="Pick on map" data-si="සිතියමෙන්">Pick on map</button>
                 </div>
                 <input type="text" id="q-drop" class="q-input" required placeholder="e.g. Kandy, Galle, or Garage" />
                 <input type="hidden" id="q-drop-lat" />
                 <input type="hidden" id="q-drop-lng" />
                 <input type="hidden" id="q-drop-url" />
-                <span class="q-error" id="err-drop"></span>
-              </div>
-
-              <div class="q-group">
-                <label for="q-service" data-en="Service needed *" data-si="අවශ්‍ය සේවාව *">Service needed *</label>
-                <select id="q-service" class="q-select" required>
-                  <option value="Car carrier">Car carrier</option>
-                  <option value="Breakdown help">Breakdown help</option>
-                  <option value="Tyre">Tyre</option>
-                  <option value="Hybrid battery">Hybrid battery</option>
-                  <option value="Jump start">Jump start</option>
-                </select>
-                <span class="q-error"></span>
+                <span class="q-error" id="err-drop" aria-live="polite"></span>
               </div>
 
               <div class="q-group">
                 <label for="q-vtype" data-en="Vehicle type *" data-si="වාහන වර්ගය *">Vehicle type *</label>
                 <select id="q-vtype" class="q-select" required>
-                  <option value="Sedan/Hatchback">Sedan / Hatchback</option>
-                  <option value="SUV/4x4">SUV / 4x4</option>
+                  <option value="Sedan / Hatchback">Sedan / Hatchback</option>
+                  <option value="SUV / 4x4">SUV / 4x4</option>
                   <option value="Van">Van</option>
-                  <option value="Hybrid/EV">Hybrid / EV</option>
-                  <option value="Luxury/Low-clearance">Luxury / Low-clearance</option>
+                  <option value="Hybrid / EV">Hybrid / EV</option>
+                  <option value="Luxury / Low-clearance">Luxury / Low-clearance</option>
                   <option value="Motorbike">Motorbike</option>
-                  <option value="Other">Other</option>
+                  <option value="Light Commercial / Other">Light Commercial / Other</option>
                 </select>
                 <span class="q-error"></span>
               </div>
 
               <div class="q-group">
-                <label for="q-vmodel" data-en="Vehicle model *" data-si="වාහන මාදිලිය *">Vehicle model *</label>
-                <input type="text" id="q-vmodel" class="q-input" required placeholder="e.g. Toyota Aqua 2016" />
-                <span class="q-error" id="err-vmodel"></span>
+                <label for="q-condition" data-en="Vehicle condition *" data-si="වාහනයේ තත්ත්වය *">Vehicle condition *</label>
+                <select id="q-condition" class="q-select" required>
+                  <option value="Running">Running</option>
+                  <option value="Not Running">Not Running</option>
+                  <option value="Accident Damaged">Accident Damaged</option>
+                  <option value="Flood Affected">Flood Affected</option>
+                </select>
+                <span class="q-error"></span>
               </div>
 
               <div class="q-group">
-                <label for="q-name" data-en="Your name *" data-si="ඔබගේ නම *">Your name *</label>
-                <input type="text" id="q-name" class="q-input" required placeholder="e.g. Kasun Perera" />
-                <span class="q-error" id="err-name"></span>
+                <label for="q-service" data-en="Recovery service required *" data-si="අවශ්‍ය ආපදා සේවාව *">Recovery service required *</label>
+                <select id="q-service" class="q-select" required>
+                  <option value="Flatbed Car Carrier">Flatbed Car Carrier</option>
+                  <option value="24/7 Breakdown Assistance">24/7 Breakdown Assistance</option>
+                  <option value="Tyre Service">Tyre Service</option>
+                  <option value="Hybrid Battery Support">Hybrid Battery Support</option>
+                  <option value="Jump Start & Doorstep">Jump Start &amp; Doorstep</option>
+                  <option value="Accident / Winch Recovery">Accident / Winch Recovery</option>
+                </select>
+                <span class="q-error"></span>
               </div>
 
               <div class="q-group">
-                <label for="q-phone" data-en="Phone number (Sri Lanka) *" data-si="දුරකථන අංකය *">Phone number (Sri Lanka) *</label>
-                <input type="tel" id="q-phone" class="q-input" required placeholder="07X XXX XXXX or +947XXXXXXXX" />
-                <span class="q-error" id="err-phone"></span>
+                <label for="q-vmodel" data-en="Vehicle make &amp; model (optional)" data-si="වාහන මාදිලිය (විකල්ප)">Vehicle make &amp; model (optional)</label>
+                <input type="text" id="q-vmodel" class="q-input" placeholder="e.g. Toyota Aqua 2016" />
+                <span class="q-error"></span>
+              </div>
+
+              <div class="q-group q-group-full">
+                <label for="q-notes" data-en="Additional information (optional)" data-si="අමතර තොරතුරු (විකල්ප)">Additional information (optional)</label>
+                <textarea id="q-notes" class="q-input q-textarea" rows="2" placeholder="e.g. Basement parking, narrow lane, locked steering, expressway exit, or preferred pickup time"></textarea>
               </div>
             </div>
 
+            <div class="quote-estimate-panel" id="quote-estimate-summary" aria-live="polite"></div>
+
             <div class="quote-footer">
-              <div class="distance-badge" id="distance-output" data-en="Select both pins on map for approx. km distance" data-si="දළ දුර දැනගැනීමට සිතියමෙන් ස්ථාන දෙක තෝරන්න">
-                Select both pins on map for approx. km distance
+              <div class="distance-badge" id="distance-output" data-en="Pin both locations on map for approx. distance" data-si="දළ දුර ගණනය කිරීමට සිතියමෙන් ස්ථාන දෙක තෝරන්න">
+                Pin both locations on map for approx. distance
               </div>
-              <button type="submit" class="btn-primary" id="quote-submit-btn" data-en="Get my quote" data-si="WhatsApp හරහා මිල ලබාගන්න">
-                Get my quote
+              <button type="submit" class="btn-primary" id="quote-submit-btn" data-en="Send quotation request on WhatsApp" data-si="WhatsApp හරහා මිල විමසීම යවන්න">
+                Send quotation request on WhatsApp
               </button>
             </div>
           </form>
@@ -832,6 +854,7 @@
   </div>
 
   <script src="js/main.js"></script>
+  <script type="module" src="js/quotation.js"></script>
   <script type="module" src="js/firebase-cms.js"></script>
 </body>
 </html>

@@ -853,6 +853,32 @@ small, .text-sm { font-size: 0.85rem; }
   flex-direction: column;
   gap: 6px;
 }
+.q-group-full {
+  grid-column: 1 / -1;
+}
+.q-textarea {
+  resize: vertical;
+  min-height: 72px;
+}
+.quote-estimate-panel {
+  margin-top: 16px;
+  padding: 14px 16px;
+  background: var(--green-tint);
+  border: 1px solid var(--green);
+  border-left: 4px solid var(--green);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.quote-estimate-panel strong {
+  font-size: 0.94rem;
+  color: var(--black);
+}
+.quote-estimate-panel span {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
 .q-label-row {
   display: flex;
   justify-content: space-between;
