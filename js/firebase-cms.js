@@ -44,6 +44,22 @@ async function applyLiveCmsOverrides() {
             el.src = edit.src;
           }
           if (edit.alt !== undefined) el.alt = edit.alt;
+        } else if (edit.type === 'icon') {
+          if (edit.hidden) {
+            el.style.display = 'none';
+          } else {
+            el.style.display = '';
+            if (edit.bg) el.style.background = edit.bg;
+            if (edit.color) el.style.color = edit.color;
+            if (edit.mediaId) {
+              const mSnap = await getDoc(doc(db, 'cms_media', edit.mediaId));
+              if (mSnap.exists() && mSnap.data().dataUrl) {
+                el.innerHTML = `<img src="${mSnap.data().dataUrl}" alt="" style="width:24px;height:24px;object-fit:contain;" />`;
+              }
+            } else if (edit.svg) {
+              el.innerHTML = edit.svg;
+            }
+          }
         } else {
           if (edit.en !== undefined) el.setAttribute('data-en', edit.en);
           if (edit.si !== undefined) el.setAttribute('data-si', edit.si);
