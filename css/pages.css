@@ -47,10 +47,19 @@
 /* Sub-page Layout with Sticky Side Nav */
 .subpage-layout {
   display: grid;
-  grid-template-columns: 400px 1fr;
+  grid-template-columns: 420px 1fr;
   gap: 44px;
   align-items: start;
-  max-width: 1280px;
+  max-width: 1320px;
+}
+.sidebar-tech-img {
+  width: 100%;
+  height: 460px;
+  object-fit: contain;
+  object-position: bottom center;
+  margin-top: 24px;
+  mix-blend-mode: multiply;
+  display: block;
 }
 .side-nav {
   position: sticky;
