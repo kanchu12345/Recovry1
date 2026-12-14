@@ -474,4 +474,42 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') closeAllModals();
   });
+
+  // 4) INTERACTIVE SRI LANKA COVERAGE SELECTOR (index.html)
+  const covChipsWrap = document.getElementById('cov-city-chips');
+  if (covChipsWrap) {
+    const titleEl = document.getElementById('cov-detail-title');
+    const descEl = document.getElementById('cov-detail-desc');
+    const waLink = document.getElementById('cov-wa-link');
+    const prefillBtn = document.getElementById('cov-prefill-btn');
+    let selectedCity = 'Colombo';
+
+    covChipsWrap.querySelectorAll('button.cov-chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        covChipsWrap.querySelectorAll('button.cov-chip').forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        selectedCity = btn.getAttribute('data-city') || 'Colombo';
+        const route = btn.getAttribute('data-route') || '';
+        if (titleEl) titleEl.textContent = `${selectedCity} — 24/7 Recovery & Carrier Dispatch`;
+        if (descEl) descEl.textContent = `Routes: ${route}. Dispatched from our Boralesgamuwa / Piliyandala base with upfront WhatsApp pricing.`;
+        if (waLink) waLink.href = `https://wa.me/94773337916?text=${encodeURIComponent(`Hi Rescue 24, I need vehicle recovery in ${selectedCity}.`)}`;
+      });
+    });
+
+    if (prefillBtn) {
+      prefillBtn.addEventListener('click', () => {
+        const pickupInput = document.getElementById('q-pickup');
+        const quoteBox = document.getElementById('quote-box');
+        if (pickupInput) pickupInput.value = selectedCity;
+        if (quoteBox) {
+          quoteBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(() => pickupInput && pickupInput.focus(), 450);
+        }
+      });
+    }
+  }
 });
