@@ -227,3 +227,35 @@
     padding: 18px 16px;
   }
 }
+
+/* Recovery Service Gallery */
+.srv-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+.srv-gallery-item {
+  margin: 0;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.srv-gallery-item img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+.srv-gallery-item figcaption {
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+@media (max-width: 960px) {
+  .srv-gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 520px) {
+  .srv-gallery-grid { grid-template-columns: 1fr; }
+}
