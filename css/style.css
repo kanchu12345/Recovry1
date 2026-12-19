@@ -2183,3 +2183,99 @@ button.cov-chip.active {
     font-size: 0.96rem;
   }
 }
+
+/* ================= SHARED PHASE 04 INTERNAL PAGE UTILITIES ================= */
+.page-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green-ink);
+  margin-bottom: 10px;
+}
+.page-eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  background: var(--green);
+  border-radius: 2px;
+}
+.page-eyebrow-dark {
+  color: var(--green);
+}
+.home-emergency-bar.emergency-premium {
+  background: var(--black);
+  color: var(--white);
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-dark);
+}
+.emergency-premium .home-emergency-copy {
+  border-left: 4px solid var(--green);
+  padding-left: 16px;
+}
+.emergency-premium .home-emergency-copy strong {
+  color: var(--white);
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+}
+.emergency-premium .home-emergency-copy span {
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: var(--fw-regular);
+}
+.cta-band-dark {
+  background: var(--black);
+  color: var(--white);
+  padding: 56px 0;
+  border-top: 3px solid var(--green);
+}
+.cta-band-dark h2 {
+  color: var(--white);
+}
+.cta-band-dark p {
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 6px;
+}
+.video-caption-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--black);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.82rem;
+  font-weight: var(--fw-semibold);
+  border-top: 2px solid var(--green);
+}
+.video-caption-tag {
+  color: var(--green);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.75rem;
+}
+.marquee-wrap.marquee-premium {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+.marquee-premium .brand-pill {
+  background: var(--white);
+  border: 1px solid var(--border);
+  color: var(--black);
+  filter: none;
+  padding: 11px 20px;
+}
+.marquee-premium .brand-pill img,
+.marquee-premium .brand-pill svg {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+.marquee-premium .brand-pill:hover {
+  border-color: var(--green);
+  background: var(--green-tint);
+}

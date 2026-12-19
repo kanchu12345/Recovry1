@@ -1,4 +1,62 @@
-/* Shared Sub-Page Template & Components (Rescue 24 Design System) */
+/* Shared Sub-Page Template & Components (Rescue 24 Phase 04 Design System) */
+.page-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-extrabold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--green-ink);
+  margin-bottom: 10px;
+}
+.page-eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  background: var(--green);
+  border-radius: 2px;
+}
+.page-eyebrow-dark {
+  color: var(--green);
+}
+
+/* Shared High-Contrast Black Emergency Strip (matches Phase 03 Homepage) */
+.home-emergency-bar.emergency-premium {
+  background: var(--black);
+  color: var(--white);
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border-dark);
+}
+.emergency-premium .home-emergency-copy {
+  border-left: 4px solid var(--green);
+  padding-left: 16px;
+}
+.emergency-premium .home-emergency-copy strong {
+  color: var(--white);
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+}
+.emergency-premium .home-emergency-copy span {
+  color: rgba(255, 255, 255, 0.82);
+  font-weight: var(--fw-regular);
+}
+
+/* Shared Premium Dark CTA Band for Internal Pages */
+.cta-band-dark {
+  background: var(--black);
+  color: var(--white);
+  padding: 56px 0;
+  border-top: 3px solid var(--green);
+}
+.cta-band-dark h2 {
+  color: var(--white);
+}
+.cta-band-dark p {
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 6px;
+}
+
 .page-hero {
   position: relative;
   min-height: 360px;
@@ -8,14 +66,14 @@
   background-size: cover;
   background-position: center;
   color: var(--white);
-  padding: 56px 0;
-  border-bottom: 4px dashed var(--green);
+  padding: 60px 0;
+  border-bottom: 3px solid var(--green);
 }
 .page-hero::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(5, 5, 5, 0.88) 0%, rgba(5, 5, 5, 0.65) 60%, rgba(5, 5, 5, 0.45) 100%);
+  background: linear-gradient(95deg, rgba(5, 5, 5, 0.92) 0%, rgba(5, 5, 5, 0.72) 56%, rgba(5, 5, 5, 0.44) 100%);
   z-index: 0;
 }
 .page-hero .container {

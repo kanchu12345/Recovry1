@@ -6,7 +6,7 @@
   <title>Vehicle Recovery &amp; Breakdown Services Sri Lanka | Rescue 24</title>
   <meta name="description" content="24/7 vehicle recovery, flatbed car carrier transport, tyre repair, hybrid battery support, engine diagnostics, and jump-start services across Sri Lanka." />
   <link rel="canonical" href="https://kanchu12345.github.io/Recovry1/services.html" />
-  <meta name="theme-color" content="#0B0B0B" />
+  <meta name="theme-color" content="#050505" />
   <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
 
   <meta property="og:type" content="website" />
@@ -22,18 +22,19 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;600;700&display=swap" /></noscript>
 
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/services.css" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="stylesheet" href="css/services.css?v=4" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
-      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://breakdownservice.lk/"},
-      {"@type": "ListItem", "position": 2, "name": "Our services", "item": "https://breakdownservice.lk/services.html"}
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kanchu12345.github.io/Recovry1/"},
+      {"@type": "ListItem", "position": 2, "name": "Our services", "item": "https://kanchu12345.github.io/Recovry1/services.html"}
     ]
   }
   </script>
@@ -101,7 +102,7 @@
   <header class="site-header" id="site-header">
     <div class="container header-inner">
       <a href="index.html" class="logo-link" aria-label="Rescue 24 Home">
-        <img src="images/logo.jpg" alt="R24 Rescue 24 Vehicle Recovery & Carrier Service" width="140" height="64" />
+        <picture><source srcset="images/logo.webp" type="image/webp" /><img src="images/logo.jpg" alt="R24 Rescue 24 Vehicle Recovery & Carrier Service" width="140" height="64" /></picture>
       </a>
       <nav class="nav-desktop" aria-label="Main navigation">
         <ul class="nav-list">
@@ -138,7 +139,7 @@
 
   <!-- MOBILE SLIDE-IN DRAWER -->
   <div class="mobile-backdrop" id="mobile-backdrop"></div>
-  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" aria-label="Mobile navigation">
+  <aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true" inert aria-label="Mobile navigation">
     <div class="drawer-head">
       <span class="font-heading" style="font-size:1.3rem; font-weight:800; color:#fff;">RESCUE <span class="accent">24</span></span>
       <button type="button" class="drawer-close" id="drawer-close" aria-label="Close menu">
@@ -188,15 +189,15 @@
     </section>
 
     <!-- EMERGENCY RECOVERY CALL-TO-ACTION -->
-    <section class="home-emergency-bar" aria-label="Emergency roadside dispatch">
+    <section class="home-emergency-bar emergency-premium" aria-label="Emergency roadside dispatch">
       <div class="container home-emergency-inner">
         <div class="home-emergency-copy">
           <strong data-en="Broken down right now? Immediate 24/7 dispatch" data-si="වාහනය මහමග නතර වුණාද? ක්ෂණික පැය 24 සේවාව">Broken down right now? Immediate 24/7 dispatch</strong>
           <span data-en="Call our Boralesgamuwa / Piliyandala dispatch desk or share your live GPS pin on WhatsApp." data-si="අපගේ බොරලැස්ගමුව / පිළියන්දල මෙහෙයුම් මධ්‍යස්ථානය අමතන්න හෝ WhatsApp හරහා GPS ස්ථානය එවන්න.">Call our Boralesgamuwa / Piliyandala dispatch desk or share your live GPS pin on WhatsApp.</span>
         </div>
         <div class="home-emergency-actions">
-          <a href="tel:+94773337916" class="btn-secondary" data-en="Call now" data-si="දැන්ම අමතන්න">Call now</a>
-          <a href="https://wa.me/94773337916" target="_blank" rel="noopener noreferrer" class="btn-outline-light" style="border-color:var(--black); color:var(--black);" data-en="Send my location on WhatsApp" data-si="WhatsApp හරහා ස්ථානය එවන්න">Send my location on WhatsApp</a>
+          <a href="tel:+94773337916" class="btn-primary" data-en="Call now" data-si="දැන්ම අමතන්න">Call now</a>
+          <a href="https://wa.me/94773337916" target="_blank" rel="noopener noreferrer" class="btn-outline-light" data-en="Send my location on WhatsApp" data-si="WhatsApp හරහා ස්ථානය එවන්න">Send my location on WhatsApp</a>
         </div>
       </div>
     </section>
@@ -210,7 +211,7 @@
         </div>
 
         <div class="srv-rows">
-          <article class="srv-row">
+          <article class="srv-row" id="carrier">
             <div class="srv-icon" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
             </div>
@@ -225,19 +226,19 @@
             </div>
             <div class="srv-svg-art" aria-hidden="true">
               <svg width="148" height="92" viewBox="0 0 148 92" fill="none">
-                <rect x="4" y="6" width="140" height="80" rx="10" fill="#EAF8E3"/>
-                <path d="M18 58h72v-6H18v6z" fill="#0B0B0B"/>
-                <path d="M26 52l8-14h28l10 14H26z" fill="#39B90A"/>
-                <rect x="92" y="34" width="32" height="24" rx="4" fill="#0B0B0B"/>
-                <rect x="102" y="39" width="16" height="10" rx="2" fill="#EAF8E3"/>
-                <rect x="98" y="29" width="14" height="4" rx="2" fill="#39B90A"/>
-                <circle cx="38" cy="62" r="8" fill="#0B0B0B" stroke="#39B90A" stroke-width="3"/>
-                <circle cx="110" cy="62" r="8" fill="#0B0B0B" stroke="#39B90A" stroke-width="3"/>
+                <rect x="4" y="6" width="140" height="80" rx="10" fill="#EDF8EA"/>
+                <path d="M18 58h72v-6H18v6z" fill="#050505"/>
+                <path d="M26 52l8-14h28l10 14H26z" fill="#24B900"/>
+                <rect x="92" y="34" width="32" height="24" rx="4" fill="#050505"/>
+                <rect x="102" y="39" width="16" height="10" rx="2" fill="#EDF8EA"/>
+                <rect x="98" y="29" width="14" height="4" rx="2" fill="#24B900"/>
+                <circle cx="38" cy="62" r="8" fill="#050505" stroke="#24B900" stroke-width="3"/>
+                <circle cx="110" cy="62" r="8" fill="#050505" stroke="#24B900" stroke-width="3"/>
               </svg>
             </div>
           </article>
 
-          <article class="srv-row">
+          <article class="srv-row" id="breakdown">
             <div class="srv-icon" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
             </div>
@@ -252,17 +253,17 @@
             </div>
             <div class="srv-svg-art" aria-hidden="true">
               <svg width="148" height="92" viewBox="0 0 148 92" fill="none">
-                <rect x="4" y="6" width="140" height="80" rx="10" fill="#EAF8E3"/>
-                <path d="M52 68L74 26L96 68H52Z" fill="#0B0B0B" stroke="#39B90A" stroke-width="3.5" stroke-linejoin="round"/>
-                <line x1="74" y1="42" x2="74" y2="54" stroke="#39B90A" stroke-width="4" stroke-linecap="round"/>
-                <circle cx="74" cy="61" r="2.5" fill="#39B90A"/>
-                <circle cx="116" cy="30" r="14" fill="#39B90A"/>
-                <text x="116" y="34" text-anchor="middle" fill="#0B0B0B" font-size="10" font-weight="800" font-family="Inter,sans-serif">24/7</text>
+                <rect x="4" y="6" width="140" height="80" rx="10" fill="#EDF8EA"/>
+                <path d="M52 68L74 26L96 68H52Z" fill="#050505" stroke="#24B900" stroke-width="3.5" stroke-linejoin="round"/>
+                <line x1="74" y1="42" x2="74" y2="54" stroke="#24B900" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="74" cy="61" r="2.5" fill="#24B900"/>
+                <circle cx="116" cy="30" r="14" fill="#24B900"/>
+                <text x="116" y="34" text-anchor="middle" fill="#050505" font-size="10" font-weight="800" font-family="Inter,sans-serif">24/7</text>
               </svg>
             </div>
           </article>
 
-          <article class="srv-row">
+          <article class="srv-row" id="tyre">
             <div class="srv-icon" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
             </div>
@@ -277,17 +278,17 @@
             </div>
             <div class="srv-svg-art" aria-hidden="true">
               <svg width="148" height="92" viewBox="0 0 148 92" fill="none">
-                <rect x="4" y="6" width="140" height="80" rx="10" fill="#EAF8E3"/>
-                <circle cx="62" cy="46" r="26" fill="#0B0B0B"/>
-                <circle cx="62" cy="46" r="14" fill="#EAF8E3" stroke="#39B90A" stroke-width="3"/>
-                <circle cx="62" cy="46" r="4" fill="#0B0B0B"/>
-                <path d="M98 66L118 28" stroke="#0B0B0B" stroke-width="6" stroke-linecap="round"/>
-                <path d="M112 24l10 6" stroke="#39B90A" stroke-width="5" stroke-linecap="round"/>
+                <rect x="4" y="6" width="140" height="80" rx="10" fill="#EDF8EA"/>
+                <circle cx="62" cy="46" r="26" fill="#050505"/>
+                <circle cx="62" cy="46" r="14" fill="#EDF8EA" stroke="#24B900" stroke-width="3"/>
+                <circle cx="62" cy="46" r="4" fill="#050505"/>
+                <path d="M98 66L118 28" stroke="#050505" stroke-width="6" stroke-linecap="round"/>
+                <path d="M112 24l10 6" stroke="#24B900" stroke-width="5" stroke-linecap="round"/>
               </svg>
             </div>
           </article>
 
-          <article class="srv-row">
+          <article class="srv-row" id="hybrid">
             <div class="srv-icon" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
             </div>
@@ -302,16 +303,16 @@
             </div>
             <div class="srv-svg-art" aria-hidden="true">
               <svg width="148" height="92" viewBox="0 0 148 92" fill="none">
-                <rect x="4" y="6" width="140" height="80" rx="10" fill="#EAF8E3"/>
-                <rect x="34" y="26" width="80" height="44" rx="6" fill="#0B0B0B"/>
-                <rect x="46" y="20" width="12" height="6" rx="2" fill="#39B90A"/>
-                <rect x="90" y="20" width="12" height="6" rx="2" fill="#39B90A"/>
-                <polygon points="78,32 64,50 74,50 70,64 86,44 76,44" fill="#39B90A"/>
+                <rect x="4" y="6" width="140" height="80" rx="10" fill="#EDF8EA"/>
+                <rect x="34" y="26" width="80" height="44" rx="6" fill="#050505"/>
+                <rect x="46" y="20" width="12" height="6" rx="2" fill="#24B900"/>
+                <rect x="90" y="20" width="12" height="6" rx="2" fill="#24B900"/>
+                <polygon points="78,32 64,50 74,50 70,64 86,44 76,44" fill="#24B900"/>
               </svg>
             </div>
           </article>
 
-          <article class="srv-row">
+          <article class="srv-row" id="engine">
             <div class="srv-icon" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
             </div>
@@ -326,16 +327,16 @@
             </div>
             <div class="srv-svg-art" aria-hidden="true">
               <svg width="148" height="92" viewBox="0 0 148 92" fill="none">
-                <rect x="4" y="6" width="140" height="80" rx="10" fill="#EAF8E3"/>
-                <rect x="38" y="30" width="72" height="36" rx="6" fill="#0B0B0B"/>
-                <rect x="52" y="22" width="44" height="8" rx="3" fill="#39B90A"/>
-                <circle cx="74" cy="48" r="10" stroke="#39B90A" stroke-width="3.5"/>
-                <circle cx="74" cy="48" r="3" fill="#EAF8E3"/>
+                <rect x="4" y="6" width="140" height="80" rx="10" fill="#EDF8EA"/>
+                <rect x="38" y="30" width="72" height="36" rx="6" fill="#050505"/>
+                <rect x="52" y="22" width="44" height="8" rx="3" fill="#24B900"/>
+                <circle cx="74" cy="48" r="10" stroke="#24B900" stroke-width="3.5"/>
+                <circle cx="74" cy="48" r="3" fill="#EDF8EA"/>
               </svg>
             </div>
           </article>
 
-          <article class="srv-row">
+          <article class="srv-row" id="doorstep">
             <div class="srv-icon" aria-hidden="true">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="18" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
             </div>
@@ -350,11 +351,11 @@
             </div>
             <div class="srv-svg-art" aria-hidden="true">
               <svg width="148" height="92" viewBox="0 0 148 92" fill="none">
-                <rect x="4" y="6" width="140" height="80" rx="10" fill="#EAF8E3"/>
-                <rect x="42" y="28" width="64" height="40" rx="6" fill="#0B0B0B"/>
-                <path d="M56 44h10M61 39v10M82 44h10" stroke="#39B90A" stroke-width="3.5" stroke-linecap="round"/>
-                <path d="M24 58c8-18 14-18 18-10" stroke="#39B90A" stroke-width="4" stroke-linecap="round"/>
-                <path d="M124 58c-8-18-14-18-18-10" stroke="#0B0B0B" stroke-width="4" stroke-linecap="round"/>
+                <rect x="4" y="6" width="140" height="80" rx="10" fill="#EDF8EA"/>
+                <rect x="42" y="28" width="64" height="40" rx="6" fill="#050505"/>
+                <path d="M56 44h10M61 39v10M82 44h10" stroke="#24B900" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M24 58c8-18 14-18 18-10" stroke="#24B900" stroke-width="4" stroke-linecap="round"/>
+                <path d="M124 58c-8-18-14-18-18-10" stroke="#050505" stroke-width="4" stroke-linecap="round"/>
               </svg>
             </div>
           </article>
@@ -391,36 +392,36 @@
             </div>
           </div>
         </div>
-        <div class="marquee-wrap" style="margin-top:28px;" aria-label="Supported vehicle brands">
+        <div class="marquee-wrap marquee-premium" style="margin-top:28px;" aria-label="Supported vehicle brands">
           <div class="marquee-track">
-            <span class="brand-pill"><img src="https://cdn.simpleicons.org/toyota" alt="Toyota" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Toyota</span>
-            <span class="brand-pill"><img src="https://cdn.simpleicons.org/honda" alt="Honda" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Honda</span>
-            <span class="brand-pill"><img src="https://cdn.simpleicons.org/nissan" alt="Nissan" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Nissan</span>
-            <span class="brand-pill"><img src="https://cdn.simpleicons.org/suzuki" alt="Suzuki" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Suzuki</span>
-            <span class="brand-pill"><img src="https://cdn.simpleicons.org/mitsubishi" alt="Mitsubishi" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Mitsubishi</span>
-            <span class="brand-pill"><img src="https://cdn.simpleicons.org/mazda" alt="Mazda" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Mazda</span>
-            <span class="brand-pill"><img src="https://cdn.simpleicons.org/bmw" alt="BMW" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />BMW</span>
-            <span class="brand-pill"><img src="https://cdn.simpleicons.org/mercedes" alt="Mercedes-Benz" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Mercedes-Benz</span>
-            <span class="brand-pill"><img src="https://cdn.simpleicons.org/audi" alt="Audi" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Audi</span>
-            <span class="brand-pill"><img src="https://cdn.simpleicons.org/landrover" alt="Land Rover" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Range Rover</span>
-            <span class="brand-pill"><img src="https://cdn.simpleicons.org/porsche" alt="Porsche" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Porsche</span>
-            <span class="brand-pill"><img src="https://cdn.simpleicons.org/tata" alt="Tata" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Tata</span>
-            <span class="brand-pill"><img src="https://cdn.simpleicons.org/mini" alt="Mini" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Mini</span>
-            <span class="brand-pill"><img src="https://cdn.simpleicons.org/ford" alt="Ford" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Ford</span>
-            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/toyota" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Toyota</span>
-            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/honda" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Honda</span>
-            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/nissan" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Nissan</span>
-            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/suzuki" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Suzuki</span>
-            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/mitsubishi" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Mitsubishi</span>
-            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/mazda" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Mazda</span>
-            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/bmw" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />BMW</span>
-            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/mercedes" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Mercedes-Benz</span>
-            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/audi" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Audi</span>
-            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/landrover" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Range Rover</span>
-            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/porsche" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Porsche</span>
-            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/tata" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Tata</span>
-            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/mini" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Mini</span>
-            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/ford" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Ford</span>
+            <span class="brand-pill"><img src="https://cdn.simpleicons.org/toyota/050505" alt="Toyota" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Toyota</span>
+            <span class="brand-pill"><img src="https://cdn.simpleicons.org/honda/050505" alt="Honda" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Honda</span>
+            <span class="brand-pill"><img src="https://cdn.simpleicons.org/nissan/050505" alt="Nissan" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Nissan</span>
+            <span class="brand-pill"><img src="https://cdn.simpleicons.org/suzuki/050505" alt="Suzuki" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Suzuki</span>
+            <span class="brand-pill"><img src="https://cdn.simpleicons.org/mitsubishi/050505" alt="Mitsubishi" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Mitsubishi</span>
+            <span class="brand-pill"><img src="https://cdn.simpleicons.org/mazda/050505" alt="Mazda" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Mazda</span>
+            <span class="brand-pill"><img src="https://cdn.simpleicons.org/bmw/050505" alt="BMW" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />BMW</span>
+            <span class="brand-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5v9.5m0 0-8.2 4.8M12 12l8.2 4.8"/></svg>Mercedes-Benz</span>
+            <span class="brand-pill"><img src="https://cdn.simpleicons.org/audi/050505" alt="Audi" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Audi</span>
+            <span class="brand-pill"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="6"/><text x="12" y="14.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#050505" stroke="none">LR</text></svg>Range Rover</span>
+            <span class="brand-pill"><img src="https://cdn.simpleicons.org/porsche/050505" alt="Porsche" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Porsche</span>
+            <span class="brand-pill"><img src="https://cdn.simpleicons.org/tata/050505" alt="Tata" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Tata</span>
+            <span class="brand-pill"><img src="https://cdn.simpleicons.org/mini/050505" alt="Mini" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Mini</span>
+            <span class="brand-pill"><img src="https://cdn.simpleicons.org/ford/050505" alt="Ford" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Ford</span>
+            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/toyota/050505" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Toyota</span>
+            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/honda/050505" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Honda</span>
+            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/nissan/050505" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Nissan</span>
+            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/suzuki/050505" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Suzuki</span>
+            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/mitsubishi/050505" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Mitsubishi</span>
+            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/mazda/050505" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Mazda</span>
+            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/bmw/050505" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />BMW</span>
+            <span class="brand-pill" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 2.5v9.5m0 0-8.2 4.8M12 12l8.2 4.8"/></svg>Mercedes-Benz</span>
+            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/audi/050505" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Audi</span>
+            <span class="brand-pill" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050505" stroke-width="1.8" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="6"/><text x="12" y="14.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#050505" stroke="none">LR</text></svg>Range Rover</span>
+            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/porsche/050505" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Porsche</span>
+            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/tata/050505" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Tata</span>
+            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/mini/050505" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Mini</span>
+            <span class="brand-pill" aria-hidden="true"><img src="https://cdn.simpleicons.org/ford/050505" alt="" width="22" height="22" loading="lazy" onerror="this.style.display='none'" />Ford</span>
           </div>
         </div>
       </div>
@@ -489,7 +490,7 @@
           </div>
 
           <div class="safe-center">
-            <img src="images/safe-hands-r24-truck.png" alt="Rescue 24 black and green Isuzu flatbed recovery truck carrying hybrid sedan" width="460" height="250" loading="lazy" />
+            <picture><source srcset="images/safe-hands-r24-truck.webp" type="image/webp" /><img src="images/safe-hands-r24-truck.png" alt="Rescue 24 black and green Isuzu flatbed recovery truck carrying hybrid sedan" width="460" height="250" loading="lazy" /></picture>
           </div>
 
           <div class="safe-col">
@@ -528,19 +529,19 @@
         </div>
         <div class="srv-gallery-grid">
           <figure class="srv-gallery-item">
-            <img src="images/hero-2-carrier.jpg" alt="Hydraulic flatbed car carrier loading in Sri Lanka" width="320" height="190" loading="lazy" />
+            <picture><source srcset="images/hero-2-carrier.webp" type="image/webp" /><img src="images/hero-2-carrier.jpg" alt="Hydraulic flatbed car carrier loading in Sri Lanka" width="320" height="190" loading="lazy" /></picture>
             <figcaption data-en="Hydraulic flatbed car carrier" data-si="හයිඩ්‍රොලික් ෆ්ලැට්බෙඩ් රථය">Hydraulic flatbed car carrier</figcaption>
           </figure>
           <figure class="srv-gallery-item">
-            <img src="images/hero-3-tyre.jpg" alt="Roadside spare wheel and tyre support" width="320" height="190" loading="lazy" />
+            <picture><source srcset="images/hero-3-tyre.webp" type="image/webp" /><img src="images/hero-3-tyre.jpg" alt="Roadside spare wheel and tyre support" width="320" height="190" loading="lazy" /></picture>
             <figcaption data-en="Roadside tyre &amp; spare wheel help" data-si="මාර්ගස්ථ ටයර් සහාය">Roadside tyre &amp; spare wheel help</figcaption>
           </figure>
           <figure class="srv-gallery-item">
-            <img src="images/hero-4-hybrid.jpg" alt="Hybrid battery and 12V electrical assistance" width="320" height="190" loading="lazy" />
+            <picture><source srcset="images/hero-4-hybrid.webp" type="image/webp" /><img src="images/hero-4-hybrid.jpg" alt="Hybrid battery and 12V electrical assistance" width="320" height="190" loading="lazy" /></picture>
             <figcaption data-en="Hybrid &amp; 12V battery support" data-si="හයිබ්‍රිඩ් සහ 12V බැටරි සහාය">Hybrid &amp; 12V battery support</figcaption>
           </figure>
           <figure class="srv-gallery-item">
-            <img src="images/hero-5-night.jpg" alt="24/7 night breakdown recovery dispatch" width="320" height="190" loading="lazy" />
+            <picture><source srcset="images/hero-5-night.webp" type="image/webp" /><img src="images/hero-5-night.jpg" alt="24/7 night breakdown recovery dispatch" width="320" height="190" loading="lazy" /></picture>
             <figcaption data-en="24/7 night breakdown dispatch" data-si="පැය 24 රාත්‍රී ආපදා සේවාව">24/7 night breakdown dispatch</figcaption>
           </figure>
         </div>
@@ -566,12 +567,12 @@
     </section>
 
     <!-- 6) CTA BAND -->
-    <section class="guarantee-strip">
+    <section class="cta-band-dark">
       <div class="container guarantee-inner">
         <h2 style="font-size:clamp(1.5rem,2.8vw,2.2rem);" data-en="Stuck on the road?" data-si="මහමගදී වාහනය කැඩුණාද?">Stuck on the road?</h2>
         <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <a href="tel:+94773337916" class="btn-secondary" data-en="Call now" data-si="දැන්ම අමතන්න">Call now</a>
-          <a href="index.html#quote-box" class="btn-outline-light" style="border-color:var(--black); color:var(--black);" data-en="Get an instant quote" data-si="ක්ෂණික මිල ගණන්">Get an instant quote</a>
+          <a href="tel:+94773337916" class="btn-primary" data-en="Call now" data-si="දැන්ම අමතන්න">Call now</a>
+          <a href="index.html#quote-box" class="btn-outline-light" data-en="Get an instant quote" data-si="ක්ෂණික මිල ගණන්">Get an instant quote</a>
         </div>
       </div>
     </section>
@@ -581,16 +582,16 @@
   <footer class="footer-upper">
     <div class="container footer-grid">
       <div>
-        <img src="images/logo.jpg" alt="Rescue 24" style="height:48px; border-radius:6px; margin-bottom:12px;" />
+        <picture><source srcset="images/logo.webp" type="image/webp" /><img src="images/logo.jpg" alt="Rescue 24" style="height:48px; border-radius:6px; margin-bottom:12px;" /></picture>
         <p style="font-size:0.88rem; line-height:1.7;">
           <a href="https://maps.google.com/?q=6.833500,79.898639" target="_blank" rel="noopener noreferrer" style="color:var(--green); font-weight:700; text-decoration:underline;">Boralesgamuwa / Piliyandala, Colombo</a><br />
           <a href="tel:+94773337916">+94 77 333 7916</a><br />
           <a href="mailto:rescue24lk@gmail.com">rescue24lk@gmail.com</a>
         </p>
       </div>
-      <div><h4 data-en="Services" data-si="සේවාවන්">Services</h4><ul><li><a href="services.html" data-en="Vehicle transportation" data-si="වාහන ප්‍රවාහනය">Vehicle transportation</a></li><li><a href="services.html" data-en="24/7 breakdown service" data-si="පැය 24 ආපදා සේවාව">24/7 breakdown service</a></li><li><a href="services.html" data-en="Tyre services" data-si="ටයර් සේවාවන්">Tyre services</a></li><li><a href="services.html" data-en="Hybrid batteries" data-si="හයිබ්‍රිඩ් බැටරි">Hybrid batteries</a></li></ul></div>
-      <div><h4 data-en="Quick Links" data-si="ඉක්මන් සබැඳි">Quick Links</h4><ul><li><a href="index.html" data-en="Home" data-si="මුල් පිටුව">Home</a></li><li><a href="how-it-works.html" data-en="How it works" data-si="ක්‍රියාත්මක වන ආකාරය">How it works</a></li><li><a href="services.html" data-en="Our services" data-si="අපගේ සේවාවන්">Our services</a></li><li><a href="about.html" data-en="About us" data-si="අප ගැන">About us</a></li><li><a href="contact.html" data-en="Contact us" data-si="අමතන්න">Contact us</a></li></ul></div>
-      <div><h4 data-en="24/7 Hotline" data-si="පැය 24 දුරකථන අංකය">24/7 Hotline</h4><ul><li><a href="tel:+94773337916" style="color:var(--green); font-weight:800;">+94 77 333 7916</a></li><li data-en="Open 24 Hours · Mon-Sun" data-si="පැය 24 පුරා විවෘතයි · සඳුදා-ඉරිදා">Open 24 Hours &middot; Mon-Sun</li></ul></div>
+      <div><p class="footer-heading" data-en="Services" data-si="සේවාවන්">Services</p><ul><li><a href="services.html" data-en="Vehicle transportation" data-si="වාහන ප්‍රවාහනය">Vehicle transportation</a></li><li><a href="services.html" data-en="24/7 breakdown service" data-si="පැය 24 ආපදා සේවාව">24/7 breakdown service</a></li><li><a href="services.html" data-en="Tyre services" data-si="ටයර් සේවාවන්">Tyre services</a></li><li><a href="services.html" data-en="Hybrid batteries" data-si="හයිබ්‍රිඩ් බැටරි">Hybrid batteries</a></li></ul></div>
+      <div><p class="footer-heading" data-en="Quick Links" data-si="ඉක්මන් සබැඳි">Quick Links</p><ul><li><a href="index.html" data-en="Home" data-si="මුල් පිටුව">Home</a></li><li><a href="how-it-works.html" data-en="How it works" data-si="ක්‍රියාත්මක වන ආකාරය">How it works</a></li><li><a href="services.html" data-en="Our services" data-si="අපගේ සේවාවන්">Our services</a></li><li><a href="about.html" data-en="About us" data-si="අප ගැන">About us</a></li><li><a href="contact.html" data-en="Contact us" data-si="අමතන්න">Contact us</a></li></ul></div>
+      <div><p class="footer-heading" data-en="24/7 Hotline" data-si="පැය 24 දුරකථන අංකය">24/7 Hotline</p><ul><li><a href="tel:+94773337916" style="color:var(--green); font-weight:800;">+94 77 333 7916</a></li><li data-en="Open 24 Hours · Mon-Sun" data-si="පැය 24 පුරා විවෘතයි · සඳුදා-ඉරිදා">Open 24 Hours &middot; Mon-Sun</li></ul></div>
     </div>
   </footer>
   <div class="footer-lower">
