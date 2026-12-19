@@ -105,10 +105,13 @@
 /* Sub-page Layout with Sticky Side Nav */
 .subpage-layout {
   display: grid;
-  grid-template-columns: 380px 1fr;
+  grid-template-columns: 380px minmax(0, 1fr);
   gap: 44px;
   align-items: start;
   max-width: 1320px;
+}
+.subpage-layout > * {
+  min-width: 0;
 }
 .subpage-sidebar {
   position: sticky;
@@ -271,7 +274,10 @@
 
 /* Compare Table */
 .table-scroll {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--white);
