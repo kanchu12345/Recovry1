@@ -422,14 +422,23 @@
 }
 .marquee-premium .brand-pill img,
 .marquee-premium .brand-pill svg {
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   flex-shrink: 0;
+  filter: grayscale(100%) brightness(0.15);
   opacity: 0.85;
+  transition: filter var(--dur-base) var(--ease), opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
 }
 .marquee-premium .brand-pill:hover {
   border-color: var(--green);
-  background: var(--green-tint);
+  background: var(--white);
+  box-shadow: var(--shadow-sm);
+}
+.marquee-premium .brand-pill:hover img,
+.marquee-premium .brand-pill:hover svg {
+  filter: none;
+  opacity: 1;
+  transform: scale(1.12);
 }
 .brands-disclaimer {
   margin-top: 14px;
