@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /Recovry1/admin.html
 
 Sitemap: https://kanchu12345.github.io/Recovry1/sitemap.xml
