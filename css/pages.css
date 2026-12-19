@@ -15,7 +15,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(11, 11, 11, 0.88) 0%, rgba(11, 11, 11, 0.65) 60%, rgba(11, 11, 11, 0.45) 100%);
+  background: linear-gradient(90deg, rgba(5, 5, 5, 0.88) 0%, rgba(5, 5, 5, 0.65) 60%, rgba(5, 5, 5, 0.45) 100%);
   z-index: 0;
 }
 .page-hero .container {
@@ -125,15 +125,18 @@
   position: relative;
 }
 .step-card {
-  background: var(--green-card);
-  border: 2px solid var(--green);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--green);
   border-radius: var(--radius);
   padding: 24px;
-  transition: box-shadow 0.22s ease, background 0.22s ease;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
 }
 .step-card:hover {
-  background: var(--green-card-hover);
+  border-color: var(--green);
   box-shadow: var(--shadow);
+  transform: translateY(-2px);
 }
 .step-badge {
   width: 42px;
@@ -161,14 +164,17 @@
 .hub-card {
   background: var(--white);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--green);
   border-radius: var(--radius);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--dur-base) var(--ease), transform var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
 }
 .hub-card:hover {
-  transform: translateY(-4px);
+  border-color: var(--green);
+  transform: translateY(-3px);
   box-shadow: var(--shadow);
 }
 .hub-card img {

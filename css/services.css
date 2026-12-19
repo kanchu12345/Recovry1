@@ -16,7 +16,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(11, 11, 11, 0.88) 0%, rgba(11, 11, 11, 0.65) 60%, rgba(11, 11, 11, 0.45) 100%);
+  background: linear-gradient(90deg, rgba(5, 5, 5, 0.88) 0%, rgba(5, 5, 5, 0.65) 60%, rgba(5, 5, 5, 0.45) 100%);
   z-index: 0;
 }
 .srv-hero .container {
@@ -48,22 +48,23 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: 24px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
 }
 .srv-row:hover {
   border-color: var(--green);
   box-shadow: var(--shadow);
 }
 .srv-icon {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius);
   background: var(--green-tint);
-  color: var(--green-dark);
+  color: var(--green-ink);
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  transition: background 0.2s ease, color 0.2s ease;
+  transition: background-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
 }
 .srv-row:hover .srv-icon {
   background: var(--green);
@@ -126,10 +127,12 @@
   gap: 20px;
 }
 .srv-step {
-  background: var(--bg-gray);
+  background: var(--white);
   border: 1px solid var(--border);
+  border-top: 3px solid var(--green);
   border-radius: var(--radius);
   padding: 22px;
+  box-shadow: var(--shadow-sm);
 }
 .srv-step-num {
   width: 40px;
@@ -179,9 +182,9 @@
 .safe-ico {
   width: 48px;
   height: 48px;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   background: var(--green-tint);
-  color: var(--green-dark);
+  color: var(--green-ink);
   display: grid;
   place-items: center;
   flex-shrink: 0;
