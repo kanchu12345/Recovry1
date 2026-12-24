@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /admin.html
-Disallow: /Recovry1/admin.html
 
-Sitemap: https://kanchu12345.github.io/Recovry1/sitemap.xml
+Sitemap: https://rescue24.lk/sitemap.xml
