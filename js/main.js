@@ -497,7 +497,7 @@ document.addEventListener('DOMContentLoaded', () => {
         selectedCity = btn.getAttribute('data-city') || 'Colombo';
         const route = btn.getAttribute('data-route') || '';
         if (titleEl) titleEl.textContent = `${selectedCity} — 24/7 Recovery & Carrier Dispatch`;
-        if (descEl) descEl.textContent = `Routes: ${route}. Dispatched from our Boralesgamuwa / Piliyandala base with upfront WhatsApp pricing.`;
+        if (descEl) descEl.textContent = `Routes: ${route}. Dispatched through our island-wide carrier network with upfront WhatsApp pricing.`;
         if (waLink) waLink.href = `https://wa.me/94773337916?text=${encodeURIComponent(`Hi Rescue 24, I need vehicle recovery in ${selectedCity}.`)}`;
       });
     });
